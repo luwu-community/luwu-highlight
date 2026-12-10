@@ -1,0 +1,12 @@
+{
+  "format-version": 1,
+  "features": {
+    "switches": {
+      "traits": false,
+      "classes": true
+    }
+  },
+  "advanced-flags": {
+    "LuauSolverV2": true
+  }
+}

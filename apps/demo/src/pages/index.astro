@@ -1,0 +1,26 @@
+---
+// Private build-only page. Everything it embeds comes from tools/build.ts (the build function): the inline head
+// script (worker start, asset fetch, cache open), the worker modulepreload, the stylesheet, and the checked prerender
+// of the default buffer as a static block.
+import manifest from "../generated/manifest.json";
+---
+<!doctype html>
+<html lang="en" data-lw-identity={manifest.identity}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Luwu highlighter loader</title>
+    <link rel="icon" href="data:," />
+    {manifest.modulepreload && <link rel="modulepreload" href={manifest.workerUrl} />}
+    <script is:inline set:html={manifest.headScript}></script>
+    <style is:inline set:html={manifest.css}></style>
+  </head>
+  <body>
+    <div id="editor"><pre id="lw-static" class="lw-static cm-content" set:html={manifest.staticHtml}></pre></div>
+    <script type="application/json" id="lw-seed" is:inline set:html={manifest.seedJson}></script>
+    <script>
+      import "@luwu/highlight-loader/page/main";
+    </script>
+  </body>
+</html>

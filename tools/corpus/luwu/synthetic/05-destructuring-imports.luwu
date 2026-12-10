@@ -1,0 +1,26 @@
+--!strict
+-- Imports are require calls; destructuring pulls names out of what they return.
+
+const .{x, y, z} = vector.create(1, 2, 3)
+const .{zip, tar as .{gz as targz}} = require("@std/archive")
+const fs.{readfile as rf, writefile as wf, path} = require("@std/fs")
+const net = require("@std/net")
+local .{PI, TAU} = constants
+local .{width: number, height: number} = size
+local point.{x as px: number, y as py: number} = get_point()
+local store_info.{store as store_name, items} = getitems()
+const config.{
+	host,
+	port: number,
+	tls as .{cert, key},
+	RETRIES,
+} = require("./config")
+local .{a, --[[ skipped ]] b} = pair
+
+local function load(name: string)
+	const .{ok, value} = pcall(rf, path.join("data", name))
+	return if ok then value else nil
+end
+
+local first, second = unpack({ 1, 2 })
+local tagged = require(script.Parent.Tags)

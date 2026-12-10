@@ -1,0 +1,9 @@
+{"first": "root"}
+{"second": "root"}
+[true false "x" : ,]
+"top": true
+{ bare: "word", 'k' 'v', "a"::"b", ,, }
+}
+]
+{"a": [{"b": [{"c": [{"d": [{"e": [{"f": [{"g": [{"h": [true, "x", false]}]}]}]}]}]}]}]}
+{"lint": {"*": true, "LocalShadow": false, "UnknownGlobal": true, "DeprecatedGlobal": true, "SameLineStatement": false, "MultiLineStatement": true, "LocalUnused": false, "FunctionUnused": true, "ImportUnused": false, "BuiltinGlobalWrite": true, "PlaceholderRead": true, "UnreachableCode": true, "UnknownType": true, "ForRange": true, "UnbalancedAssignment": true, "ImplicitReturn": true, "DuplicateLocal": true, "FormatString": true, "TableLiteral": true, "UninitializedLocal": true, "DuplicateFunction": true, "DeprecatedApi": true, "TableOperations": true, "DuplicateCondition": true, "MisleadingAndOr": true, "CommentDirective": true, "IntegerParsing": true, "ComparisonPrecedence": true}}

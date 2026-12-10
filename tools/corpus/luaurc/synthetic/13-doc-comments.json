@@ -1,0 +1,16 @@
+/** A settings file as VS Code reads one, with documentation comments, which only VS Code's JSON grammars mark */
+{
+	/** before a key */
+	"luau-lsp.completion.imports.enabled": true,
+	"files.associations": {
+		/**
+		 * over several lines, as a JSDoc block is written
+		 */
+		"*.luaurc": "jsonc"
+	},
+	"empty": [/** inside an array */],
+	"after": 1 /** after a value */,
+	"text": "/** not a comment inside a string */"
+}
+/**/
+/***/

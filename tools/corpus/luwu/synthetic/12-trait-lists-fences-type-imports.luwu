@@ -1,0 +1,63 @@
+-- What the grammar of luwu-lsp b1398ae adds: trait lists in parentheses, fences across --- doc lines,
+-- type destructuring and nested types. Some lines are here for a rule, not as working code.
+
+-- An implements or needs list in parentheses, one trait per line.
+class Heading implements (Element(`h{level}`), Renderable)
+    level: number = 1
+end
+
+class Table<T> implements (
+    Iterable<T>,
+    -- a comment inside the list
+    Sized
+)
+end
+
+trait Ordered needs (Eq, Comparable<Ordered>)
+end
+
+class Account private (holder: User) implements (Auditable)
+end
+
+-- Fences across --- doc lines: Luwu by default, or Luau.
+--- Adds two numbers.
+--- ```luwu
+--- local sum = add(1, 2)
+--- class Point end
+--- ```
+--- ```
+--- const plain = true
+--- ```
+--- ```luau
+--- local typed: number = 1
+--- ```
+--- ```lua
+--- print("lua")
+--- ```
+local function add(a: number, b: number): number
+    return a + b
+end
+
+-- A Luau fence inside a block comment, holding a --- fence of its own.
+--[[
+```luau
+--- ```luau
+--- local inner = 1
+--- ```
+--- ```
+--- local bare = 2
+--- ```
+local after = 3
+```
+]]
+
+-- Type destructuring binds the types a module exports.
+type .{ Vector, Matrix as M } = require("./geometry")
+export type .{ Shapes .{ Circle, Square as Box }, Color } = require("./shapes")
+
+-- A nested type, declared where a type goes.
+class Grid
+    cells: { type Cell = number }
+    rows: type Row<T> = { T }
+end
+local origin: type Point = { x: number } = nil

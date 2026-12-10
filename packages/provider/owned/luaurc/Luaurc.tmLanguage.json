@@ -1,0 +1,69 @@
+{
+  "scopeName": "source.luaurc",
+  "patterns": [{ "include": "#value" }],
+  "repository": {
+    "value": {
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#object" },
+        { "include": "#array" },
+        { "include": "#double" },
+        { "include": "#single" },
+        { "match": "\\b(?:true|false)\\b", "name": "constant.language.luaurc" }
+      ]
+    },
+    "comment": { "match": "//(?!=).*$", "name": "comment.line.double-slash.luaurc" },
+    "object": {
+      "begin": "\\{",
+      "beginCaptures": { "0": { "name": "punctuation.separator.luaurc" } },
+      "end": "\\}",
+      "endCaptures": { "0": { "name": "punctuation.separator.luaurc" } },
+      "patterns": [
+        { "include": "#comment" },
+        { "include": "#key" },
+        {
+          "begin": ":",
+          "beginCaptures": { "0": { "name": "punctuation.separator.luaurc" } },
+          "end": "(,)|(?=\\})",
+          "endCaptures": { "1": { "name": "punctuation.separator.luaurc" } },
+          "patterns": [{ "include": "#value" }]
+        },
+        { "match": ",", "name": "punctuation.separator.luaurc" }
+      ]
+    },
+    "array": {
+      "begin": "\\[",
+      "beginCaptures": { "0": { "name": "punctuation.separator.luaurc" } },
+      "end": "\\]",
+      "endCaptures": { "0": { "name": "punctuation.separator.luaurc" } },
+      "patterns": [{ "include": "#value" }, { "match": ",", "name": "punctuation.separator.luaurc" }]
+    },
+    "key": {
+      "patterns": [
+        { "begin": "\"", "end": "\"|$(?<!\\n)", "name": "support.type.property-name.luaurc", "patterns": [{ "include": "#key-escape" }] },
+        { "begin": "'", "end": "'|$(?<!\\n)", "name": "support.type.property-name.luaurc", "patterns": [{ "include": "#key-escape" }] }
+      ]
+    },
+    "key-escape": {
+      "patterns": [{ "begin": "\\\\z", "end": "(?=\\S)" }, { "match": "\\\\(?:.|\\n)" }]
+    },
+    "double": {
+      "begin": "\"",
+      "end": "\"|$(?<!\\n)",
+      "name": "string.quoted.double.luaurc",
+      "patterns": [{ "include": "#escape" }]
+    },
+    "single": {
+      "begin": "'",
+      "end": "'|$(?<!\\n)",
+      "name": "string.quoted.single.luaurc",
+      "patterns": [{ "include": "#escape" }]
+    },
+    "escape": {
+      "patterns": [
+        { "begin": "\\\\z", "end": "(?=\\S)", "name": "constant.character.escape.luaurc" },
+        { "match": "\\\\(?:.|\\n)", "name": "constant.character.escape.luaurc" }
+      ]
+    }
+  }
+}

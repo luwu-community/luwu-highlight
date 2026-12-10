@@ -1,0 +1,16 @@
+{
+  "name": "@luwu/highlight-demo",
+  "private": true,
+  "type": "module",
+  "description": "Astro test site for the assembled highlighter; built by packages/loader/tools/build.ts",
+  "dependencies": {
+    "@codemirror/state": "6.7.1",
+    "@codemirror/view": "6.43.15",
+    "@luwu/highlight-loader": "workspace:*"
+  },
+  "devDependencies": {
+    "astro": "7.2.9",
+    "typescript": "6.0.3",
+    "vite": "8.2.2"
+  }
+}

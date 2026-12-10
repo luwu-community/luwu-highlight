@@ -1,0 +1,85 @@
+-- What the grammar of luwu-lsp e9b079e adds that its upstream tests don't reach: octal numbers, every integer
+-- suffix on every base, __ok in a signature and after a colon, match at the end of a line, case after other
+-- code on its line, and the ok operators in each of their forms.
+-- Some lines are here for a rule, not as working code.
+
+-- Octal numbers, with and without a suffix or an exponent.
+local mode = 0o755
+local flags = 0O17
+local grouped = 0o7_7_7u16
+local small = 0o1i8
+local wide = 0o777int
+local imaginary = 0o7i
+local scaled = 0o12e3
+local padded = 0_o_17
+
+-- Each suffix on hex, binary and decimal numbers.
+local a = 0xffint
+local b = 0x7fi8
+local c = 0x7fffi16
+local d = 0x7fffffffi32
+local e = 0x7fffffffffffffffi64
+local f = 0xffu8
+local g = 0xffffu16
+local h = 0xffffffffu32
+local i = 0xffffffffffffffffu64
+local j = 0b1010int
+local k = 0b1i8
+local l = 0b1010_1010u8
+local m = 0B1i64
+local n = 42int
+local o = 42i16
+local p = 42u32
+local q = 1.5i
+local r = .5i
+local s = 3_000u64
+local t = 1e3
+
+-- A suffix with a word unit right after it is no suffix.
+local u = 5u8x
+local v = 0x10intx
+local w = 7i128
+local x = 0o8
+
+-- __ok as a function's name, in a signature, in a trait's expected function and after a colon.
+class Answer(value: number)
+    public __ok = true
+    public function __ok(self): boolean
+        return self.value ~= 0
+    end
+end
+declare function __ok(self): boolean
+trait Okish
+    expect function __ok(self): boolean
+end
+local passed = answer:__ok() and answer.__ok
+
+-- match at the end of its line, with the value on the next one.
+local label = match
+    answer.value
+    case 0 then "zero"
+    case n then `{n}`
+end
+local spaced = match
+    answer
+    else "none"
+end
+
+-- case after other code on its line.
+local first = match answer case is Answer then "answer" else "other" end
+local guarded = load() ? case err then "failed"
+do case is nil then end
+
+-- The ok operators: assign when not ok, the fallback, each step and the postfix test.
+local cache = nil
+cache ?= {}
+cache.count ?= 0
+local name = config ? "default"
+local deep = config?.window?.title ? "untitled"
+local size = config?:size() ? 0
+local item = config?[key] ? fallback
+local present = config?
+if lookup(key)? then
+    print(cache?.count)
+end
+local chained = a ? b ? c

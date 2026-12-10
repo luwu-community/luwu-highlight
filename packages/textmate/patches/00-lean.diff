@@ -1,0 +1,335 @@
+# Lean vscode-textmate: src/ of tag v9.3.2 (commit 25b68dad91920b1ed79d357534b8c4582f62d80d) without tests, LF line endings.
+# Edits e0-e5 in order; applied by tools/lean-tree.mjs with git apply -p1 inside that tree.
+diff --git a/grammar/grammar.ts b/grammar/grammar.ts
+index 4fb9982..7e493e1 100644
+--- a/grammar/grammar.ts
++++ b/grammar/grammar.ts
+@@ -39,6 +39,8 @@ export function createGrammar(
+ export interface IThemeProvider {
+ 	themeMatch(scopePath: ScopeStack): StyleAttributes | null;
+ 	getDefaults(): StyleAttributes;
++	// Lean e1: false only while no theme with fonts has been active on the registry.
++	themeHasFonts(): boolean;
+ }
+ 
+ export interface IGrammarRepository {
+@@ -108,6 +110,13 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 
+ 	public get themeProvider(): IThemeProvider { return this._grammarRepository; }
+ 
++	// Lean e2: replaced on every theme change, so children interned under an older theme are rebuilt.
++	public internKey: object = {};
++
++	public onDidChangeTheme(): void {
++		this.internKey = {};
++	}
++
+ 	constructor(
+ 		private readonly _rootScopeName: ScopeName,
+ 		grammar: IRawGrammar,
+@@ -394,7 +403,8 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 			0,
+ 			prevState,
+ 			lineTokens,
+-			lineFonts,
++			// Lean e1: with a font-free theme every font result is empty, so skip the pass.
++			this.themeProvider.themeHasFonts() ? lineFonts : null,
+ 			true,
+ 			timeLimit
+ 		);
+@@ -556,10 +566,35 @@ export class AttributedScopeStack {
+ 
+ 	}
+ 
++	// Lean e2: interned children, valid only while _childrenKey is the pushing grammar's internKey.
++	private _children: Map<ScopeName, AttributedScopeStack> | undefined = undefined;
++	private _childrenKey: object | undefined = undefined;
++
+ 	private static _pushAttributed(
+ 		target: AttributedScopeStack,
+ 		scopeName: ScopeName,
+ 		grammar: Grammar,
++	): AttributedScopeStack {
++		const key = grammar.internKey;
++		let children = target._children;
++		if (children !== undefined && target._childrenKey === key) {
++			const hit = children.get(scopeName);
++			if (hit !== undefined) {
++				return hit;
++			}
++		} else {
++			children = target._children = new Map();
++			target._childrenKey = key;
++		}
++		const made = AttributedScopeStack._pushAttributedUncached(target, scopeName, grammar);
++		children.set(scopeName, made);
++		return made;
++	}
++
++	private static _pushAttributedUncached(
++		target: AttributedScopeStack,
++		scopeName: ScopeName,
++		grammar: Grammar,
+ 	): AttributedScopeStack {
+ 		const rawMetadata = grammar.getMetadataForScope(scopeName);
+ 
+@@ -989,7 +1024,8 @@ export class LineTokens {
+ 			this._lineText = null;
+ 		}
+ 		// Don't merge tokens if the line contains RTL characters
+-		this._mergeConsecutiveTokensWithEqualMetadata = !containsRTL(lineText);
++		// Lean e5: read only on the binary path (getBinaryResult), so scan only there.
++		this._mergeConsecutiveTokensWithEqualMetadata = emitBinaryTokens ? !containsRTL(lineText) : false;
+ 		this._tokens = [];
+ 		this._binaryTokens = [];
+ 		this._lastTokenEndIndex = 0;
+diff --git a/grammar/tokenizeString.ts b/grammar/tokenizeString.ts
+index 6a7f26a..aa1fdf7 100644
+--- a/grammar/tokenizeString.ts
++++ b/grammar/tokenizeString.ts
+@@ -35,14 +35,19 @@ class TokenizeStringResult {
+ 	linePos: number,
+ 	stack: StateStackImpl,
+ 	lineTokens: LineTokens,
+-	lineFonts: LineFonts,
++	lineFonts: LineFonts | null,
+ 	checkWhileConditions: boolean,
+ 	timeLimit: number
+ ): TokenizeStringResult {
+-	const produce = (stack: StateStackImpl, endIndex: number): void => {
+-		lineTokens.produce(stack, endIndex);
+-		lineFonts.produce(stack, endIndex);
+-	}
++	// Lean e1: font-free themes skip the per-token font pass (lineFonts is null).
++	const produce = lineFonts === null
++		? (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++		}
++		: (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++			lineFonts!.produce(stack, endIndex);
++		};
+ 	const lineLength = lineText.content.length;
+ 
+ 	let STOP = false;
+@@ -106,7 +111,7 @@ class TokenizeStringResult {
+ 		}
+ 
+ 		const captureIndices: IOnigCaptureIndex[] = r.captureIndices;
+-		const matchedRuleId = r.matchedRuleId;
++		const matchedRuleId = r.ruleId;
+ 
+ 		const hasAdvanced =
+ 			captureIndices && captureIndices.length > 0
+@@ -342,11 +347,16 @@ class TokenizeStringResult {
+  * If any fails, cut off the entire stack above the failed while condition. While conditions
+  * may also advance the linePosition.
+  */
+-function _checkWhileConditions(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, linePos: number, stack: StateStackImpl, lineTokens: LineTokens, lineFonts: LineFonts): IWhileCheckResult {
+-	const produce = (stack: StateStackImpl, endIndex: number): void => {
+-		lineTokens.produce(stack, endIndex);
+-		lineFonts.produce(stack, endIndex);
+-	}
++function _checkWhileConditions(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, linePos: number, stack: StateStackImpl, lineTokens: LineTokens, lineFonts: LineFonts | null): IWhileCheckResult {
++	// Lean e1: font-free themes skip the per-token font pass (lineFonts is null).
++	const produce = lineFonts === null
++		? (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++		}
++		: (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++			lineFonts!.produce(stack, endIndex);
++		};
+ 	let anchorPosition = (stack.beginRuleCapturedEOL ? 0 : -1);
+ 
+ 	interface IWhileStack {
+@@ -445,7 +455,7 @@ function matchRuleOrInjections(grammar: Grammar, lineText: OnigString, isFirstLi
+ 
+ interface IMatchResult {
+ 	readonly captureIndices: IOnigCaptureIndex[];
+-	readonly matchedRuleId: RuleId | typeof endRuleId;
++	readonly ruleId: RuleId | typeof endRuleId;
+ }
+ 
+ function matchRule(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, linePos: number, stack: StateStackImpl, anchorPosition: number): IMatchResult | null {
+@@ -471,13 +481,8 @@ function matchRule(grammar: Grammar, lineText: OnigString, isFirstLine: boolean,
+ 		}
+ 	}
+ 
+-	if (r) {
+-		return {
+-			captureIndices: r.captureIndices,
+-			matchedRuleId: r.ruleId
+-		};
+-	}
+-	return null;
++	// Lean e3: CompiledRule already returns { ruleId, captureIndices }.
++	return r;
+ }
+ 
+ function matchInjections(injections: Injection[], grammar: Grammar, lineText: OnigString, isFirstLine: boolean, linePos: number, stack: StateStackImpl, anchorPosition: number): IMatchInjectionsResult | null {
+@@ -528,7 +533,7 @@ function matchInjections(injections: Injection[], grammar: Grammar, lineText: On
+ 		return {
+ 			priorityMatch: bestMatchResultPriority === -1,
+ 			captureIndices: bestMatchCaptureIndices,
+-			matchedRuleId: bestMatchRuleId!
++			ruleId: bestMatchRuleId!
+ 		};
+ 	}
+ 
+@@ -538,7 +543,7 @@ function matchInjections(injections: Injection[], grammar: Grammar, lineText: On
+ interface IMatchInjectionsResult {
+ 	readonly priorityMatch: boolean;
+ 	readonly captureIndices: IOnigCaptureIndex[];
+-	readonly matchedRuleId: RuleId | typeof endRuleId;
++	readonly ruleId: RuleId | typeof endRuleId;
+ }
+ 
+ function prepareRuleSearch(rule: Rule, grammar: Grammar, endRegexSource: string | null, allowA: boolean, allowG: boolean): { ruleScanner: CompiledRule; findOptions: number; } {
+@@ -572,15 +577,24 @@ function getFindOptions(allowA: boolean, allowG: boolean): number {
+ 	return options;
+ }
+ 
+-function handleCaptures(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, stack: StateStackImpl, lineTokens: LineTokens, lineFonts: LineFonts, captures: (CaptureRule | null)[], captureIndices: IOnigCaptureIndex[]): void {
+-	const produceFromScopes = (scopesList: AttributedScopeStack | null, endIndex: number): void => {
+-		lineTokens.produceFromScopes(scopesList, endIndex);
+-		lineFonts.produceFromScopes(scopesList, endIndex);
+-	}
+-	const produce = (stack: StateStackImpl, endIndex: number): void => {
+-		lineTokens.produce(stack, endIndex);
+-		lineFonts.produce(stack, endIndex);
+-	}
++function handleCaptures(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, stack: StateStackImpl, lineTokens: LineTokens, lineFonts: LineFonts | null, captures: (CaptureRule | null)[], captureIndices: IOnigCaptureIndex[]): void {
++	const produceFromScopes = lineFonts === null
++		? (scopesList: AttributedScopeStack | null, endIndex: number): void => {
++			lineTokens.produceFromScopes(scopesList, endIndex);
++		}
++		: (scopesList: AttributedScopeStack | null, endIndex: number): void => {
++			lineTokens.produceFromScopes(scopesList, endIndex);
++			lineFonts!.produceFromScopes(scopesList, endIndex);
++		};
++	// Lean e1: font-free themes skip the per-token font pass (lineFonts is null).
++	const produce = lineFonts === null
++		? (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++		}
++		: (stack: StateStackImpl, endIndex: number): void => {
++			lineTokens.produce(stack, endIndex);
++			lineFonts!.produce(stack, endIndex);
++		};
+ 	if (captures.length === 0) {
+ 		return;
+ 	}
+diff --git a/main.ts b/main.ts
+index c8f2c3a..84076d1 100644
+--- a/main.ts
++++ b/main.ts
+@@ -14,7 +14,7 @@ import { applyStateStackDiff, diffStateStacksRefEq, StackDiff } from './diffStat
+ 
+ export * from './onigLib';
+ 
+-export { IRawGrammar, IRawTheme };
++export type { IRawGrammar, IRawTheme };
+ 
+ /**
+  * A registry helper that can locate grammar file paths given scope names.
+@@ -302,4 +302,5 @@ export const INITIAL: StateStack = StateStackImpl.NULL;
+ 
+ export const parseRawGrammar: (content: string, filePath?: string) => IRawGrammar = grammarReader.parseRawGrammar;
+ 
+-export { diffStateStacksRefEq, applyStateStackDiff, StackDiff, };
++export { diffStateStacksRefEq, applyStateStackDiff };
++export type { StackDiff };
+diff --git a/registry.ts b/registry.ts
+index 600608c..008a18d 100644
+--- a/registry.ts
++++ b/registry.ts
+@@ -14,8 +14,12 @@ export class SyncRegistry implements IGrammarRepository, IThemeProvider {
+ 	private readonly _injectionGrammars = new Map<ScopeName, ScopeName[]>();
+ 	private _theme: Theme;
+ 
++	// Lean e1: true once any theme with fonts has been active on this registry.
++	private _fontsSeen: boolean;
++
+ 	constructor(theme: Theme, private readonly _onigLibPromise: Promise<IOnigLib>) {
+ 		this._theme = theme;
++		this._fontsSeen = theme.hasFonts;
+ 	}
+ 
+ 	public dispose(): void {
+@@ -26,6 +30,11 @@ export class SyncRegistry implements IGrammarRepository, IThemeProvider {
+ 
+ 	public setTheme(theme: Theme): void {
+ 		this._theme = theme;
++		this._fontsSeen ||= theme.hasFonts;
++		// Lean e2: invalidate interned scope-stack children.
++		for (const grammar of this._grammars.values()) {
++			grammar.onDidChangeTheme();
++		}
+ 	}
+ 
+ 	public getColorMap(): string[] {
+@@ -64,6 +73,11 @@ export class SyncRegistry implements IGrammarRepository, IThemeProvider {
+ 		return this._theme.getDefaults();
+ 	}
+ 
++	// Lean e1
++	public themeHasFonts(): boolean {
++		return this._fontsSeen;
++	}
++
+ 	/**
+ 	 * Match a scope in the theme.
+ 	 */
+diff --git a/theme.ts b/theme.ts
+index 037ff0e..885ecbb 100644
+--- a/theme.ts
++++ b/theme.ts
+@@ -26,7 +26,9 @@ export class Theme {
+ 	constructor(
+ 		private readonly _colorMap: ColorMap,
+ 		private readonly _defaults: StyleAttributes,
+-		private readonly _root: ThemeTrieElement
++		private readonly _root: ThemeTrieElement,
++		// Lean e1: false only when no rule (defaults included) sets a truthy font field; true when unknown.
++		public readonly hasFonts: boolean = true
+ 	) {}
+ 
+ 	public getColorMap(): string[] {
+@@ -131,7 +133,18 @@ export class ScopeStack {
+ 		return new ScopeStack(this, scopeName);
+ 	}
+ 
++	// Lean e4: shared by every token with this path (IToken.scopes), so frozen.
++	private _segments: ScopeName[] | undefined = undefined;
++
+ 	public getSegments(): ScopeName[] {
++		let segments = this._segments;
++		if (segments === undefined) {
++			segments = this._segments = Object.freeze(this._computeSegments()) as ScopeName[];
++		}
++		return segments;
++	}
++
++	private _computeSegments(): ScopeName[] {
+ 		let item: ScopeStack | null = this;
+ 		const result: ScopeName[] = [];
+ 		while (item) {
+@@ -390,6 +403,8 @@ export function fontStyleToString(fontStyle: OrMask<FontStyle>) {
+  * Resolve rules (i.e. inheritance).
+  */
+ function resolveParsedThemeRules(parsedThemeRules: ParsedThemeRule[], _colorMap: string[] | undefined): Theme {
++	// Lean e1: computed before the defaults are shifted off the list.
++	const hasFonts = parsedThemeRules.some((rule) => !!(rule.fontFamily || rule.fontSize || rule.lineHeight));
+ 
+ 	// Sort rules lexicographically, and then by index if necessary
+ 	parsedThemeRules.sort((a, b) => {
+@@ -459,7 +474,7 @@ function resolveParsedThemeRules(parsedThemeRules: ParsedThemeRule[], _colorMap:
+ 		);
+ 	}
+ 
+-	return new Theme(colorMap, defaults, root);
++	return new Theme(colorMap, defaults, root, hasFonts);
+ }
+ 
+ export class ColorMap {

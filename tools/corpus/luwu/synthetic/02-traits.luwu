@@ -1,0 +1,75 @@
+--!strict
+-- Traits: needs and implements lists (inline and on their own lines), expect members, optional members.
+
+type Callback = (event: string) -> ()
+
+trait Renderable
+	expect function render(self): string
+	expect function on_click?(self, cb: Callback)
+	expect function measure<T>(self, into: T?): number
+	expect public function __tostring(self): string
+	expect private const id: string
+	expect public label: string
+	expect cat
+	expect dog; -- an untyped field
+	expect visible -- trailing comment
+end
+
+trait Npc<Character>
+	expect name: string
+	expect function greet(self, other: Character): string
+end
+
+trait Enemy needs Npc<Character>
+	expect damage: number
+end
+
+trait Boss needs Enemy, Npc<Character>, Renderable
+	expect function phase(self): number
+end
+
+export trait Element(tag: string)
+	expect children: { Element }
+end
+
+declare trait Serializable
+declare export trait Hashable
+
+trait Widget
+	needs Renderable, Element
+	expect width: number
+end
+
+class Heading(level: number) implements Element(`h{level}`), Renderable
+	public function render(self): string
+		return `<h{self.level}>`
+	end
+end
+
+class Button(label: string)
+	implements Renderable,
+		Element("button")
+	private clicks: number = 0
+
+	public function render(self): string
+		return self.label
+	end
+
+	public function on_click(self, cb: Callback)
+		self.clicks += 1
+		cb("click")
+	end
+end
+
+class Goblin<T>(name: string) implements Enemy, Npc<T>, Container<{ T }>.Item
+	public damage: number = 3
+	public function greet(self, other: T): string
+		return "grr"
+	end
+end
+
+class Panel implements Widget end
+
+local h = Heading(1)
+local b = Button("OK")
+print(h:render(), b:render())

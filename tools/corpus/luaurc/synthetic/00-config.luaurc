@@ -1,0 +1,17 @@
+// The type checker's settings for this folder and the folders below it
+{
+	"languageMode": "strict", // every file checked strictly
+	"lint": {
+		"*": true,
+		"LocalUnused": false,
+		'DeprecatedApi': true,
+	},
+	"lintErrors": false,
+	"typeErrors": true,
+	"globals": ["expect", "describe", "it"],
+	"aliases": {
+		"lib": "./src/lib",
+		"Packages": "./Packages/",
+		'shared': "../shared",
+	},
+}

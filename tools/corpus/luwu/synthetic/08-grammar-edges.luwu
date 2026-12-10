@@ -1,0 +1,66 @@
+-- Grammar-driven cases: forms the grammar colours for hovers or definition files, and line-boundary behaviour.
+-- Some are not valid Luwu source; they exist so every rule in the grammar is reached.
+
+class Point { const x: number, y: number, label: string? }
+class Pair { first: string; second: string }
+trait Shape { const sides: number, name: string }
+trait Labelled private (const label: string = "x", public id: number = 0, private count)
+trait Counter public (start = 0, step: number = 1)
+trait Joined(a: number, b) needs Shape
+trait Stacked<T = number>
+	needs Shape,
+		Labelled
+	needs Npc<T, string>
+end
+
+class Wide<T>
+	public value: T
+end
+class Wide2<T> implements Shape<T>, Labelled(1, 2)
+	implements Joined, Npc<T>,
+		Container<{ T }>
+end
+class Open implements Shape.Inner<number> end
+
+module.expect = 1
+obj:expect thing
+local e = expect
+expect function free_signature(a: number, ...: any): string
+expect private function helper(self) end
+
+local fn = function(a, b) return a end
+function M.__index(t, k) end
+local method = obj:__index
+local unit = { ... }
+
+declare function __call(self, ...: any)
+declare function optional?(x: number)
+declare plain_global: number
+declare class: number
+
+-- Fences nested inside a fence: the outer fence ends at the first line that starts with ```.
+--[[
+```luau
+--[[ inner
+```luwu
+local deep = 1
+```
+]]
+]]
+
+--[[ ```luwu
+local not_a_fence = 1
+]]
+
+delay(1, spawn)
+local st = stats()
+local v = version()
+printidentity()
+local s = settings()
+local ux = UserSettings()
+local pm = PluginManager()
+local dm = DebuggerManager()
+plugin:Activate(true)
+shared.value = script.Name
+local ty: typeof(1 + 1) = 2
+local generic = f<<{ read x: number }>>()

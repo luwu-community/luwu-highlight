@@ -1,0 +1,51 @@
+-- What the grammar of luwu-lsp 0cee75a adds that its upstream tests don't reach: bundle types, error hints,
+-- typed positional patterns, a field pattern after a |, the rest of a pattern, and Self in a type.
+-- Some lines are here for a rule, not as working code.
+
+-- A bundle type, in an alias and as a return type with an error hint.
+type Pair = .(number, number)
+type Entry = .(string, .(number, boolean))
+
+local function split(text: string): .(string, number) ! string
+    if text == "" then
+        error("empty")
+    end
+    return .(text, #text)
+end
+
+-- An error hint with the return type inferred.
+local function load(path: string): ! string
+    return readFile(path)
+end
+
+-- A positional pattern whose elements carry types.
+local .(word: string, count: number) = split("meow")
+local .(name: string, .(x: number, y: number)) = .("origin", .(0, 0))
+
+-- A field pattern after a |, and the rest of a field pattern.
+class Pod(x: number, y: number) end
+class Box(x: number, y: number, w: number, h: number) end
+
+local function width(shape)
+    if shape is Pod {x} | Box {x, ..} then
+        return x
+    end
+    return match shape
+        is Box {w, ..} then w
+        else 0
+    end
+end
+
+-- Self in a type, inside a class.
+class Vec2(x: number, y: number)
+    function add(self, other: Self): Self
+        return Vec2(self.x + other.x, self.y + other.y)
+    end
+end
+
+-- self and Self where a parameter list names them: a primary constructor, a trait's and a type function's.
+class Node(self, Self) end
+trait Walk(self, Self) end
+type function Mirror(Self)
+    return Self
+end

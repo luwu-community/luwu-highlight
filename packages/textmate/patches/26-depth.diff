@@ -1,0 +1,220 @@
+diff --git included/grammar/grammar.ts depth/grammar/grammar.ts
+index 215fbcb..f385a94 100644
+--- included/grammar/grammar.ts
++++ depth/grammar/grammar.ts
+@@ -3,7 +3,7 @@
+  *--------------------------------------------------------*/
+ 
+ import { DebugFlags } from '../debug';
+-import { classify, HL_FRAME_SCANNER_CACHE } from '../localDeps';
++import { HL_FRAME_SCANNER_CACHE } from '../localDeps';
+ import { EncodedTokenAttributes, FontAttribute, OptionalStandardTokenType, StandardTokenType, toOptionalTokenType } from '../encodedTokenAttributes';
+ import { IEmbeddedLanguagesMap, IGrammar, IToken, ITokenizeLineResult, ITokenizeLineResult2, ITokenTypeMap, StateStack, IFontInfo } from '../main';
+ import type { Matcher } from '../matcher';
+@@ -298,6 +298,12 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 		return this._tokenize(lineText, prevState, HL_MODE_STATE_ONLY, 0).ruleStack;
+ 	}
+ 
++	/** Depth: tokenizeLine's tokens as [startIndex, idOf(scopes)] pairs, and the end state, without building scope lists. */
++	public tokenizeLineScopeIds(lineText: string, prevState: StateStackImpl | null, idOf: HlScopeIdOf): { ids: Int32Array; endState: StateStackImpl } {
++		const r = this._tokenize(lineText, prevState, HL_MODE_IDS, 0, idOf);
++		return { ids: r.lineTokens.hlIdsResult(r.ruleStack, r.lineLength), endState: r.ruleStack };
++	}
++
+ 	/** Fork: the entering stack _tokenize would use (root for a first line), with positions reset; sets hlIsFirstLine. */
+ 	public hlEnter(prevState: StateStackImpl | null): StateStackImpl {
+ 		if (this._rootId === -1) {
+@@ -363,7 +369,8 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 		lineText: string,
+ 		prevState: StateStackImpl | null,
+ 		mode: number,
+-		timeLimit: number
++		timeLimit: number,
++		idOf: HlScopeIdOf | null = null
+ 	): {
+ 		lineLength: number;
+ 		lineTokens: LineTokens;
+@@ -382,7 +389,8 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 			lineText,
+ 			this._tokenTypeMatchers,
+ 			this.balancedBracketSelectors,
+-			mode
++			mode,
++			idOf
+ 		);
+ 		const lineFonts = new LineFonts();
+ 		HL_STATE_ONLY.on = mode === HL_MODE_STATE_ONLY;
+@@ -659,13 +667,13 @@ export class AttributedScopeStack {
+ 		return this.scopePath.getSegments();
+ 	}
+ 
+-	// Fork: C1 role, classified once per interned node.
++	// Fork: C1 role, read once per interned node from its scope path, which works it out without the path's list.
+ 	private _hlRole = -1;
+ 
+ 	public hlRole(): number {
+ 		let r = this._hlRole;
+ 		if (r < 0) {
+-			r = this._hlRole = classify(this.scopePath.getSegments());
++			r = this._hlRole = this.scopePath.hlRole();
+ 		}
+ 		return r;
+ 	}
+@@ -1142,6 +1150,9 @@ export const HL_MODE_OBJECTS = 0;
+ export const HL_MODE_BINARY = 1;
+ export const HL_MODE_ROLES = 2;
+ export const HL_MODE_STATE_ONLY = 3;
++/** Depth: [start, id] pairs, the id given by the caller's HlScopeIdOf for each token's scopes. */
++export const HL_MODE_IDS = 4;
++export type HlScopeIdOf = (scopes: AttributedScopeStack | null) => number;
+ export const HL_WIDE_LINE_THRESHOLD = 1 << 24;
+ 
+ /** Fork: shared scratch for role-mode tokens of the line being tokenized (single-threaded, not re-entrant across lines). */
+@@ -1178,7 +1189,8 @@ export class LineTokens {
+ 	private readonly _tokenTypeOverrides: TokenTypeMatcher[];
+ 	private readonly _mergeConsecutiveTokensWithEqualMetadata: boolean;
+ 
+-	// Fork: HL_MODE_OBJECTS / BINARY / ROLES / STATE_ONLY. Roles go to the shared HL_RAW as [start, role] pairs.
++	// Fork: HL_MODE_OBJECTS / BINARY / ROLES / STATE_ONLY / IDS. Roles, or the ids _hlIdOf gives, go to the shared HL_RAW as
++	// [start, value] pairs.
+ 	private readonly _hlMode: number;
+ 	private _hlN = 0;
+ 
+@@ -1188,6 +1200,7 @@ export class LineTokens {
+ 		tokenTypeOverrides: TokenTypeMatcher[],
+ 		private readonly balancedBracketSelectors: BalancedBracketSelectors | null,
+ 		mode: number = emitBinaryTokens ? HL_MODE_BINARY : HL_MODE_OBJECTS,
++		private readonly _hlIdOf: HlScopeIdOf | null = null,
+ 	) {
+ 		this._hlMode = mode;
+ 		this._emitBinaryTokens = emitBinaryTokens;
+@@ -1218,7 +1231,7 @@ export class LineTokens {
+ 		}
+ 
+ 		if (this._hlMode >= HL_MODE_ROLES) {
+-			if (this._hlMode === HL_MODE_ROLES) {
++			if (this._hlMode !== HL_MODE_STATE_ONLY) {
+ 				const k = this._hlN << 1;
+ 				if (k + 2 > HL_RAW.buf.length) {
+ 					const g = new Int32Array(HL_RAW.buf.length * 2);
+@@ -1226,7 +1239,8 @@ export class LineTokens {
+ 					HL_RAW.buf = g;
+ 				}
+ 				HL_RAW.buf[k] = this._lastTokenEndIndex;
+-				HL_RAW.buf[k + 1] = scopesList === null ? 0 : scopesList.hlRole();
++				const idOf = this._hlIdOf;
++				HL_RAW.buf[k + 1] = idOf === null ? (scopesList === null ? 0 : scopesList.hlRole()) : idOf(scopesList);
+ 				this._hlN++;
+ 			}
+ 			this._lastTokenEndIndex = endIndex;
+@@ -1399,6 +1413,22 @@ export class LineTokens {
+ 		sink.n = o;
+ 	}
+ 
++	/** Depth: getResult() for IDS mode, on the [start, id] pairs in HL_RAW: the same newline drop and empty-line token. */
++	public hlIdsResult(stack: StateStackImpl, lineLength: number): Int32Array {
++		if (this._hlN > 0 && HL_RAW.buf[(this._hlN - 1) << 1] === lineLength - 1) {
++			// pop produced token for newline
++			this._hlN--;
++		}
++
++		if (this._hlN === 0) {
++			this._lastTokenEndIndex = -1;
++			this.produce(stack, lineLength);
++			HL_RAW.buf[0] = 0;
++		}
++
++		return HL_RAW.buf.slice(0, this._hlN << 1);
++	}
++
+ 	public getResult(stack: StateStackImpl, lineLength: number): IToken[] {
+ 		if (this._tokens.length > 0 && this._tokens[this._tokens.length - 1].startIndex === lineLength - 1) {
+ 			// pop produced token for newline
+diff --git included/localDeps.ts depth/localDeps.ts
+index de71c39..a0abe45 100644
+--- included/localDeps.ts
++++ depth/localDeps.ts
+@@ -1,3 +1,3 @@
+ // The only vendored import of the package's own src (the upstream-suite copy replaces this file).
+ export { HL_SCOPE_PUSH_CACHE, HL_FRAME_SCANNER_CACHE, HL_MATCH_RULE_NO_FRAME } from '../../../src/features';
+-export { classify } from '../../../src/roles';
++export { roleOfScope } from '../../../src/roles';
+diff --git included/theme.ts depth/theme.ts
+index 78e647b..702fb97 100644
+--- included/theme.ts
++++ depth/theme.ts
+@@ -3,6 +3,7 @@
+  *--------------------------------------------------------*/
+ 
+ import { CachedFn, isValidHexColor, OrMask, strArrCmp, strcmp } from './utils';
++import { roleOfScope } from './localDeps';
+ 
+ export class Theme {
+ 	public static createFromRawTheme(
+@@ -106,6 +107,9 @@ export interface IRawThemeSetting {
+ 	};
+ }
+ 
++/** Depth: past this many scopes a path keeps no list, which would make a nested line's memory grow with its depth squared. */
++export const HL_SEGMENTS_KEPT = 256;
++
+ export class ScopeStack {
+ 	static push(path: ScopeStack | null, scopeNames: ScopeName[]): ScopeStack | null {
+ 		for (const name of scopeNames) {
+@@ -133,17 +137,54 @@ export class ScopeStack {
+ 		return new ScopeStack(this, scopeName);
+ 	}
+ 
+-	// Lean e4: shared by every token with this path (IToken.scopes), so frozen.
++	// Lean e4: shared by every token with this path (IToken.scopes), so frozen. Depth: kept only on a path of
++	// HL_SEGMENTS_KEPT scopes or fewer; a deeper path builds a fresh frozen list at each call.
+ 	private _segments: ScopeName[] | undefined = undefined;
+ 
+ 	public getSegments(): ScopeName[] {
+ 		let segments = this._segments;
+ 		if (segments === undefined) {
+-			segments = this._segments = Object.freeze(this._computeSegments()) as ScopeName[];
++			segments = Object.freeze(this._computeSegments()) as ScopeName[];
++			if (segments.length <= HL_SEGMENTS_KEPT) {
++				this._segments = segments;
++			}
+ 		}
+ 		return segments;
+ 	}
+ 
++	// Depth: the C1 role of this path, worked out from its parent's and kept as one number, so no path needs its list.
++	private _hlRole = -1;
++
++	public hlRole(): number {
++		let r = this._hlRole;
++		if (r >= 0) {
++			return r;
++		}
++		// Climb to the nearest path whose role is known or set by its own scope, the root counting as no role; the
++		// paths passed on the way have no role of their own, so they take that one.
++		let top: ScopeStack = this;
++		for (;;) {
++			r = top._hlRole;
++			if (r >= 0) {
++				break;
++			}
++			if (top.parent === null) {
++				r = 0;
++				break;
++			}
++			r = roleOfScope(top.scopeName);
++			if (r >= 0) {
++				break;
++			}
++			top = top.parent;
++		}
++		for (let item: ScopeStack = this; item !== top; item = item.parent!) {
++			item._hlRole = r;
++		}
++		top._hlRole = r;
++		return r;
++	}
++
+ 	private _computeSegments(): ScopeName[] {
+ 		let item: ScopeStack | null = this;
+ 		const result: ScopeName[] = [];

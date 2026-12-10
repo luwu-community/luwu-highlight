@@ -1,0 +1,28 @@
+{
+  "name": "@luwu/highlight-provider",
+  "private": true,
+  "type": "module",
+  "description": "JavaScript RegExp scanner provider for vscode-textmate, with the asset G build step",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./asset-g.json": "./generated/luwu-asset-g.json",
+    "./textmate-adapter": "./src/textMateAdapter.ts",
+    "./contract": "./src/contract/index.ts",
+    "./landed/*": "./reference/landed/src/*",
+    "./build/*": "./build/*.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "bun tools/exactness.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:asset-g": "bun tools/buildAssetG.ts",
+    "check:asset-g": "bun tools/buildAssetG.ts --check --require-native"
+  },
+  "devDependencies": {
+    "oniguruma-to-es": "4.3.6",
+    "playwright-core": "1.62.1",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

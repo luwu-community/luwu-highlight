@@ -1,0 +1,13 @@
+diff --git fork/debug.ts ba1/debug.ts
+index 3718c26..e2b983f 100644
+--- fork/debug.ts
++++ ba1/debug.ts
+@@ -3,7 +3,7 @@
+  *--------------------------------------------------------*/
+ 
+ export const DebugFlags = {
+-	InDebugMode: (typeof process !== 'undefined' && !!process.env['VSCODE_TEXTMATE_DEBUG'])
++	InDebugMode: false as boolean
+ };
+ 
+ export const UseOnigurumaFindOptions = false;

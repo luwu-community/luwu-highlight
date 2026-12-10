@@ -1,0 +1,62 @@
+--!strict
+-- Declarations whose type annotation continues onto lines that start with | or &.
+
+local mode: "idle"
+	| "walking"
+	| "running" = "idle"
+
+const shape: { kind: "circle", r: number }
+	| { kind: "rect", w: number, h: number }
+
+local handler: (string) -> ()
+	& (number) -> ()
+local next_line = 1
+
+local a, b: number, c do
+	print(a, b, c)
+end
+
+local plain
+local after_plain = 2
+
+class Sprite
+	public frames: { string }
+		| nil
+	private state: "on"
+		& "off"
+	public const MAX_FRAMES: number
+		= 60
+	private cursor: number; private CURSOR_STEP = 1
+end
+
+type Result<T, E> =
+	| { ok: true, value: T }
+	| { ok: false, error: E }
+
+type Chained = { a: number }
+	& { b: string }
+
+local x = value :: { name: string }
+	| nil
+
+local y = value :: number
+local z = value :: string;
+local w = value :: number * 2
+local u = value :: boolean
+	and true
+
+type Next = number
+@deprecated
+type AfterAttr = string
+type BeforeExtern = number
+declare extern type Thing with
+end
+type BeforeAssign = string
+counter = 1
+type BeforeCall = string
+print(counter)
+
+type BeforeBlank = number
+
+local q = value :: number
+if q then end

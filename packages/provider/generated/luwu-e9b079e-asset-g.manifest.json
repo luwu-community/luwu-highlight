@@ -1,0 +1,235 @@
+{
+ "target": "luwu-e9b079e",
+ "assetG": {
+  "file": "luwu-e9b079e-asset-g.json",
+  "keyListHash": "216:59e1c015332abf63"
+ },
+ "pin": {
+  "sha256": "df74f063909a927cc15f776613cfd30a4b703093d7b995c788972c65daa911f3",
+  "byteLength": 81932,
+  "identity": [
+   "luwu-asset-g",
+   1,
+   "d29c292389ffa91f14c317d06cbc660e3cb787f39f6bcd78e2ca23e5aa0f43aa",
+   "luwu-ascii-lexical-v1"
+  ],
+  "artifact": {
+   "sha256": "df74f063909a927cc15f776613cfd30a4b703093d7b995c788972c65daa911f3",
+   "payloadSha256": "9dfbc8a7a91d93498f88c247e62bc3541ed8350aaa9e999bd34a2e2fd44f0d0b",
+   "byteLength": 81932
+  }
+ },
+ "grammars": [
+  {
+   "scopeName": "source.luwu",
+   "path": "grammar/luwu-e9b079e/Luwu.tmLanguage.json",
+   "upstream": "luwu-community/luwu-lsp@e9b079efe3a3148e19c979e2a9b094d934efab78:editors/code/syntaxes/Luwu.tmLanguage.json",
+   "sha256Lf": "d29c292389ffa91f14c317d06cbc660e3cb787f39f6bcd78e2ca23e5aa0f43aa",
+   "gitBlob": "6c65baa138163e363bd82c42dd023f21502608cd",
+   "bytesLf": 87945
+  },
+  {
+   "scopeName": "source.luau",
+   "path": "grammar/luwu-e9b079e/Luau.tmLanguage.json",
+   "upstream": "luwu-community/luwu-lsp@e9b079efe3a3148e19c979e2a9b094d934efab78:editors/code/syntaxes/Luau.tmLanguage.json",
+   "sha256Lf": "9510278e449932c56409e0f057b7545e12750b627eab89579757542f36c40fc8",
+   "gitBlob": "09647c79a0ca552f9d2626bbbaaf683092cf8422",
+   "bytesLf": 37210
+  }
+ ],
+ "omittedFields": {
+  "grammar": [
+   "information_for_contributors",
+   "fileTypes",
+   "name",
+   "comment"
+  ],
+  "rule": [
+   "comment"
+  ]
+ },
+ "tools": {
+  "oniguruma-to-es": "4.3.6",
+  "vscode-textmate": "9.3.2",
+  "vscode-oniguruma": "2.0.1",
+  "onigWasmSha256": "76ebc1f0d87b2e7449a45ff3cd1a1546a9f05f54bdac44ee03e8a2b8348897be",
+  "onigPrefix": "(?WDS)",
+  "conversionPolicy": {
+   "flags": "WDS",
+   "accuracy": "strict",
+   "global": true,
+   "hasIndices": true,
+   "target": "ES2024",
+   "rules": {
+    "allowOrphanBackrefs": true,
+    "captureGroup": true
+   }
+  }
+ },
+ "plans": {
+  "keys": 216,
+  "native": 192,
+  "bounded": 23,
+  "dynamic": 1,
+  "unreachable": 0,
+  "fallback": 0,
+  "sameAsKey": 85
+ },
+ "bounded": [
+  {
+   "variant": 0,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*do\\b|\\s*[=;])|^(?!\\s*[|&])"
+  },
+  {
+   "variant": 1,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*do\\b|\\s*[=;,])|^(?!\\s*[|&])"
+  },
+  {
+   "variant": 2,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*[=;])|^(?!\\s*[|&])"
+  },
+  {
+   "variant": 3,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*[=;,])|^(?!\\s*[|&])"
+  },
+  {
+   "variant": 4,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*[,)])"
+  },
+  {
+   "variant": 5,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*[,}])"
+  },
+  {
+   "variant": 6,
+   "familyId": "luwu-identifier-before-colon-v1",
+   "key": "[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*:)"
+  },
+  {
+   "variant": 7,
+   "familyId": "luwu-line-start-declaration-v1",
+   "key": "^\\s*(declare)\\s+(function)\\b"
+  },
+  {
+   "variant": 8,
+   "familyId": "luwu-line-start-declaration-v1",
+   "key": "^\\s*(declare)\\s+(?!(?:function|extern|class)\\b)([a-zA-Z_][a-zA-Z0-9_]*)\\b(?=\\s*(?::|;|--|$))"
+  },
+  {
+   "variant": 9,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=[\\),])|(?=\\s*=(?!=))"
+  },
+  {
+   "variant": 10,
+   "familyId": "luwu-line-start-keyword-v1",
+   "key": "^\\s*\\b(implements)\\b(?=\\s+[a-zA-Z_]|\\s*\\()"
+  },
+  {
+   "variant": 11,
+   "familyId": "luwu-line-start-keyword-v1",
+   "key": "^\\s*\\b(needs)\\b(?=\\s+[a-zA-Z_]|\\s*\\()"
+  },
+  {
+   "variant": 12,
+   "familyId": "luwu-run-lookahead-v1",
+   "key": "(?=\\s*in\\b|\\s*[=,]|\\s*$)"
+  },
+  {
+   "variant": 13,
+   "familyId": "luwu-item-name-v1",
+   "key": "(?:^|(?<=[{,;]))\\s*\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b(?=\\s*(?:[,;}]|--|$))"
+  },
+  {
+   "variant": 14,
+   "familyId": "luwu-line-start-fence-v1",
+   "key": "^\\s*(---)\\s*(```(?:luwu)?)\\s*$"
+  },
+  {
+   "variant": 15,
+   "familyId": "luwu-line-start-fence-v1",
+   "key": "^\\s*(---)(?!\\s*```)"
+  },
+  {
+   "variant": 16,
+   "familyId": "luwu-line-start-fence-v1",
+   "key": "^\\s*(---)\\s*(```luau?)\\s*$"
+  },
+  {
+   "variant": 17,
+   "familyId": "luwu-delimited-link-v1",
+   "key": "(\\[)([^\\]\\n]*)(\\])(\\()([^)\\n]*)(\\))"
+  },
+  {
+   "variant": 18,
+   "familyId": "luwu-complex-type-scope-end-v2",
+   "key": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|declare|trait|const|continue|do|else|elseif|end|expect|for|function|if|in|local|public|private|repeat|return|then|until|while|when|give)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export|type)\\b|\\b(?:declare\\s+)?extern\\s+type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))"
+  },
+  {
+   "variant": 19,
+   "familyId": "luwu-complex-type-scope-end-v2",
+   "key": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|declare|trait|const|continue|do|else|elseif|end|expect|for|function|if|in|local|public|repeat|return|then|until|while|when|give)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export|type)\\b|\\b(?:declare\\s+)?extern\\s+type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))"
+  },
+  {
+   "variant": 20,
+   "familyId": "luwu-line-start-fence-v1",
+   "key": "^\\s*(---)\\s*(```(?:luau?)?)\\s*$"
+  },
+  {
+   "variant": 21,
+   "familyId": "luwu-complex-type-scope-end-v2",
+   "key": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|declare|const|continue|do|else|elseif|end|for|function|if|in|local|public|private|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b|\\b(?:declare\\s+)?extern\\s+type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))"
+  },
+  {
+   "variant": 22,
+   "familyId": "luwu-complex-type-scope-end-v2",
+   "key": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|declare|const|continue|do|else|elseif|end|for|function|if|in|local|public|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b|\\b(?:declare\\s+)?extern\\s+type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))"
+  }
+ ],
+ "dynamic": [
+  {
+   "key": "\\]\\1\\]",
+   "family": "long-bracket-close"
+  }
+ ],
+ "fallback": [],
+ "closure": {
+  "rulesCreated": 1206,
+  "scannedSources": 215,
+  "perLineSources": 1
+ },
+ "facts": {
+  "alternatives": 219,
+  "byMode": {
+   "native": 188,
+   "guarded": 27,
+   "dynamic": 4
+  },
+  "wholeAccepted": 68,
+  "literals": 39,
+  "digest": "2a54f6f21efa03dc6e69835aac2450e9abe8c07269c7e5fdfa7723ed10c6941f"
+ },
+ "gates": {
+  "subjects": {
+   "seed": 7,
+   "all": 1500,
+   "scannable": 1413
+  },
+  "differential": {
+   "tests": 9996255,
+   "matches": 679960,
+   "failures": 0
+  },
+  "analysis": {
+   "tests": 10756842,
+   "matches": 426646,
+   "failures": 0
+  }
+ }
+}

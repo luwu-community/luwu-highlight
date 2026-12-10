@@ -1,0 +1,182 @@
+diff --git ba2/main.ts ba3/main.ts
+index 84076d1..a125826 100644
+--- ba2/main.ts
++++ ba3/main.ts
+@@ -9,7 +9,6 @@ import { IRawGrammar } from './rawGrammar';
+ import { SyncRegistry } from './registry';
+ import { IRawTheme, ScopeName, Theme } from './theme';
+ import { StandardTokenType } from './encodedTokenAttributes';
+-import { ScopeDependencyProcessor } from './grammar/grammarDependencies';
+ import { applyStateStackDiff, diffStateStacksRefEq, StackDiff } from './diffStateStacks';
+ 
+ export * from './onigLib';
+@@ -54,15 +53,12 @@ export interface IGrammarConfiguration {
+ export class Registry {
+ 	private readonly _options: RegistryOptions;
+ 	private readonly _syncRegistry: SyncRegistry;
+-	private readonly _ensureGrammarCache: Map<string, Promise<void>>;
+ 
+ 	constructor(options: RegistryOptions) {
++		// BA lean: injection contributions need the dropped dependency loader.
++		if (typeof options.getInjections === "function") throw new Error("VTM_LEAN_INJECTIONS");
+ 		this._options = options;
+-		this._syncRegistry = new SyncRegistry(
+-			Theme.createFromRawTheme(options.theme, options.colorMap),
+-			options.onigLib
+-		);
+-		this._ensureGrammarCache = new Map<string, Promise<void>>();
++		this._syncRegistry = new SyncRegistry(Theme.createFromRawTheme(options.theme, options.colorMap), options.onigLib);
+ 	}
+ 
+ 	public dispose(): void {
+@@ -76,121 +72,22 @@ export class Registry {
+ 		this._syncRegistry.setTheme(Theme.createFromRawTheme(theme, colorMap));
+ 	}
+ 
+-	/**
+-	 * Returns a lookup array for color ids.
+-	 */
+ 	public getColorMap(): string[] {
+ 		return this._syncRegistry.getColorMap();
+ 	}
+ 
+-	/**
+-	 * Load the grammar for `scopeName` and all referenced included grammars asynchronously.
+-	 * Please do not use language id 0.
+-	 */
+-	public loadGrammarWithEmbeddedLanguages(
+-		initialScopeName: ScopeName,
+-		initialLanguage: number,
+-		embeddedLanguages: IEmbeddedLanguagesMap
+-	): Promise<IGrammar | null> {
+-		return this.loadGrammarWithConfiguration(initialScopeName, initialLanguage, { embeddedLanguages });
+-	}
+-
+-	/**
+-	 * Load the grammar for `scopeName` and all referenced included grammars asynchronously.
+-	 * Please do not use language id 0.
+-	 */
+-	public loadGrammarWithConfiguration(
+-		initialScopeName: ScopeName,
+-		initialLanguage: number,
+-		configuration: IGrammarConfiguration
+-	): Promise<IGrammar | null> {
+-		return this._loadGrammar(
+-			initialScopeName,
+-			initialLanguage,
+-			configuration.embeddedLanguages,
+-			configuration.tokenTypes,
+-			new BalancedBracketSelectors(
+-				configuration.balancedBracketSelectors || [],
+-				configuration.unbalancedBracketSelectors || []
+-			)
+-		);
+-	}
+-
+-	/**
+-	 * Load the grammar for `scopeName` and all referenced included grammars asynchronously.
+-	 */
+-	public loadGrammar(initialScopeName: ScopeName): Promise<IGrammar | null> {
+-		return this._loadGrammar(initialScopeName, 0, null, null, null);
+-	}
+-
+-	private async _loadGrammar(
+-		initialScopeName: ScopeName,
+-		initialLanguage: number,
+-		embeddedLanguages: IEmbeddedLanguagesMap | null | undefined,
+-		tokenTypes: ITokenTypeMap | null | undefined,
+-		balancedBracketSelectors: BalancedBracketSelectors | null
+-	): Promise<IGrammar | null> {
+-		const dependencyProcessor = new ScopeDependencyProcessor(this._syncRegistry, initialScopeName);
+-		while (dependencyProcessor.Q.length > 0) {
+-			await Promise.all(dependencyProcessor.Q.map((request) => this._loadSingleGrammar(request.scopeName)));
+-			dependencyProcessor.processQueue();
+-		}
+-
+-		return this._grammarForScopeName(
+-			initialScopeName,
+-			initialLanguage,
+-			embeddedLanguages,
+-			tokenTypes,
+-			balancedBracketSelectors
+-		);
+-	}
+-
+-	private async _loadSingleGrammar(scopeName: ScopeName): Promise<void> {
+-		if (!this._ensureGrammarCache.has(scopeName)) {
+-			this._ensureGrammarCache.set(scopeName, this._doLoadSingleGrammar(scopeName));
+-		}
+-		return this._ensureGrammarCache.get(scopeName);
+-	}
+-
+-	private async _doLoadSingleGrammar(scopeName: ScopeName): Promise<void> {
+-		const grammar = await this._options.loadGrammar(scopeName);
+-		if (grammar) {
+-			const injections =
+-				typeof this._options.getInjections === "function" ? this._options.getInjections(scopeName) : undefined;
+-			this._syncRegistry.addGrammar(grammar, injections);
++	public async loadGrammar(initialScopeName: ScopeName): Promise<IGrammar | null> {
++		if (this._syncRegistry.has(initialScopeName) === false) {
++			const grammar = await this._options.loadGrammar(initialScopeName);
++			if (grammar) this._syncRegistry.addGrammar(grammar, undefined);
+ 		}
++		return this._syncRegistry.grammarForScopeName(initialScopeName, 0, null, null, null);
+ 	}
+ 
+-	/**
+-	 * Adds a rawGrammar.
+-	 */
+-	public async addGrammar(
+-		rawGrammar: IRawGrammar,
+-		injections: string[] = [],
+-		initialLanguage: number = 0,
+-		embeddedLanguages: IEmbeddedLanguagesMap | null = null
+-	): Promise<IGrammar> {
++	public async addGrammar(rawGrammar: IRawGrammar, injections: string[] = [], initialLanguage: number = 0, embeddedLanguages: IEmbeddedLanguagesMap | null = null): Promise<IGrammar> {
++		if (injections.length !== 0) throw new Error("VTM_LEAN_INJECTIONS");
+ 		this._syncRegistry.addGrammar(rawGrammar, injections);
+-		return (await this._grammarForScopeName(rawGrammar.scopeName, initialLanguage, embeddedLanguages))!;
+-	}
+-
+-	/**
+-	 * Get the grammar for `scopeName`. The grammar must first be created via `loadGrammar` or `addGrammar`.
+-	 */
+-	private _grammarForScopeName(
+-		scopeName: string,
+-		initialLanguage: number = 0,
+-		embeddedLanguages: IEmbeddedLanguagesMap | null = null,
+-		tokenTypes: ITokenTypeMap | null = null,
+-		balancedBracketSelectors: BalancedBracketSelectors | null = null
+-	): Promise<IGrammar | null> {
+-		return this._syncRegistry.grammarForScopeName(
+-			scopeName,
+-			initialLanguage,
+-			embeddedLanguages,
+-			tokenTypes,
+-			balancedBracketSelectors
+-		);
++		return (await this._syncRegistry.grammarForScopeName(rawGrammar.scopeName, initialLanguage, embeddedLanguages, null, null))!;
+ 	}
+ }
+ 
+diff --git ba2/registry.ts ba3/registry.ts
+index fe69882..122e22e 100644
+--- ba2/registry.ts
++++ ba3/registry.ts
+@@ -55,8 +55,15 @@ export class SyncRegistry implements IGrammarRepository, IThemeProvider {
+ 	/**
+ 	 * Lookup a raw grammar.
+ 	 */
++	public has(scopeName: ScopeName): boolean {
++		return this._rawGrammars.has(scopeName);
++	}
++
+ 	public lookup(scopeName: ScopeName): IRawGrammar | undefined {
+-		return this._rawGrammars.get(scopeName)!;
++		const g = this._rawGrammars.get(scopeName);
++		// BA lean: no dependency loader, so an external grammar fails closed instead of being skipped.
++		if (g === undefined) throw new Error('VTM_LEAN_EXTERNAL_GRAMMAR');
++		return g;
+ 	}
+ 
+ 	/**

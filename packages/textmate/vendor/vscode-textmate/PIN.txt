@@ -1,0 +1,12 @@
+vscode-textmate 9.3.2, forked for Luwu highlighting.
+Upstream: https://github.com/microsoft/vscode-textmate tag v9.3.2
+Commit:   25b68dad91920b1ed79d357534b8c4582f62d80d (2026-01-21, "Merge pull request #270 from microsoft/jolly-dolphin")
+Contents: upstream src/ without src/tests/, LF line endings, then
+          1. the lean edits e0-e5 (../../patches/00-lean.diff, applied by ../../tools/lean-tree.mjs);
+          2. ../../tools/edits/*.mjs, plus src/localDeps.ts (diff: ../../patches/10-interpreter.diff);
+          3. ../../tools/patch-ba.mjs ba1+ba2+ba3+ba4 (diffs: ../../patches/21-ba1.diff .. 24-ba4.diff);
+          4. ../../tools/patch-included.mjs (diff: ../../patches/25-included.diff);
+          5. ../../tools/patch-depth.mjs (diff: ../../patches/26-depth.diff).
+License:  MIT; LICENSE.md and ThirdPartyNotices.txt copied unchanged from the tag (LF).
+Rebuild:  bash ../../tools/build-vendor.sh <clone of v9.3.2> <scratch dir>
+Check:    bash ../../tools/build-vendor.sh <clone of v9.3.2> <scratch dir> --check  (the rebuild must equal this tree)

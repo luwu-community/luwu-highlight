@@ -1,0 +1,15 @@
+diff --git ba1/grammar/grammar.ts ba2/grammar/grammar.ts
+index 03cd4a3..215fbcb 100644
+--- ba1/grammar/grammar.ts
++++ ba2/grammar/grammar.ts
+@@ -6,7 +6,9 @@ import { DebugFlags } from '../debug';
+ import { classify, HL_FRAME_SCANNER_CACHE } from '../localDeps';
+ import { EncodedTokenAttributes, FontAttribute, OptionalStandardTokenType, StandardTokenType, toOptionalTokenType } from '../encodedTokenAttributes';
+ import { IEmbeddedLanguagesMap, IGrammar, IToken, ITokenizeLineResult, ITokenizeLineResult2, ITokenTypeMap, StateStack, IFontInfo } from '../main';
+-import { createMatchers, Matcher } from '../matcher';
++import type { Matcher } from '../matcher';
++// BA lean: selectors (injections, tokenTypes, bracket selectors) fail closed.
++function createMatchers(_s: string, _m: unknown): { matcher: Matcher<string[]>; priority: -1 | 0 | 1 }[] { throw new Error('VTM_LEAN_SELECTORS'); }
+ import { disposeOnigString, IOnigLib, OnigScanner, OnigString } from '../onigLib';
+ import { IRawGrammar, IRawRepository, IRawRule } from '../rawGrammar';
+ import { ruleIdFromNumber, IRuleFactoryHelper, IRuleRegistry, Rule, RuleFactory, RuleId, ruleIdToNumber, CompiledRule, BeginEndRule } from '../rule';

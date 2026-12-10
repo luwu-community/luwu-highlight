@@ -1,0 +1,29 @@
+{
+	"double": "plain text",
+	'single': 'plain text',
+	"escapes": "\" \\ \/ \b \f \n \r \t A \u{1F600} \x41 \065 \a \v",
+	"escaped quote": "a \" inside", 'other quote': 'a \' inside',
+	'mixed': "it's", "q": '"quoted"',
+	"empty": "", 'e': '',
+	"ends with a backslash": "\\",
+	"not a key"
+	,
+	"key"
+	: "a key whose colon is on a later line",
+	"unclosed": "this string has no closing quote
+	"next": "the line after an unclosed string",
+	'unclosed single': 'no closing quote
+	"continued": "a backslash at the line's end \
+continues the string onto this line",
+	"two lines": "first \
+second \
+third",
+	"skip": "\z
+		whitespace after \z is skipped, line breaks included",
+	"skip twice": "a\z
+
+		b",
+	"skip then end": "\z
+",
+	"after": true
+}

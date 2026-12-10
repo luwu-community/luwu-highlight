@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM"],
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": [
+    "shared/*.ts",
+    "check.ts",
+    "corpusCoverage.ts",
+    "hugeDocument.ts",
+    "jsonPaint.ts",
+    "luaurcFuzz.ts",
+    "luaurcLong.ts",
+    "notices.ts",
+    "recordCorpus.ts",
+    "regenerate.ts"
+  ]
+}

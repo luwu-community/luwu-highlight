@@ -1,0 +1,76 @@
+--!strict
+-- Doc comments: Markdown in --- lines and in block comments, doc tags, and code fences.
+
+--- # Inventory
+--- Keeps **items** and their _counts_, with ~~no~~ some limits.
+--- > Items are compared by `id`, never by name.
+--- - Adding past the cap fails
+--- * Removing a missing item is a no-op
+--- + Counts never go negative
+--- 1. Create an inventory
+--- 2) Fill it
+--- See [the guide](https://luwu.dev/guide) and __the rest__ of *this* file.
+--- @param cap number the most items it holds
+--- @return Inventory
+local function inventory(cap: number)
+	return { cap = cap, items = {} }
+end
+
+--- ## Notes
+---    ### Indented heading
+--- snake_case_names and a lone * stay plain, as does 2 * 3.
+--- @deprecated use `inventory` instead
+--- \param legacy a backslash tag
+local function legacy() end
+
+--[[
+	# Shop
+
+	A shop sells **items** from an inventory. *Prices* are ~~fixed~~ dynamic.
+	> Quotes work in block comments too.
+	- one
+	- two
+	10. ten
+
+	```luwu
+	const shop = Shop { name = "Corner" }
+	shop:sell("apple", 3)
+	```
+
+	```luau
+	local price: number = 3
+	local function total(n: number): number
+		return n * price
+	end
+	```
+
+	```lua
+	print("plain lua")
+	```
+
+	```text
+	not code, just a fence
+	```
+
+	@param name the shop name
+	Visit [docs](https://example.com/shop) or [an empty link]().
+	Stray marks: ] ` @ * _ ~ [ # > and a tail.
+]]
+
+--[=[
+	## Long-bracket block with `inline code` and a ]] inside.
+	```luwu
+	--[[ nested ]] local x = 1
+	```
+]=]
+
+--[==[ one-line block, **bold** ]==] local after = true
+
+--[[ Unclosed fence closes with the comment:
+```luwu
+local y = 2
+]]
+
+-- A plain line comment with **no** Markdown.
+--- # Heading after code
+local z = inventory(3)

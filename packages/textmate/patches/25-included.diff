@@ -1,0 +1,79 @@
+diff --git ba4/main.ts included/main.ts
+index 0d23fdb..ae60bc1 100644
+--- ba4/main.ts
++++ included/main.ts
+@@ -6,6 +6,7 @@ import { BalancedBracketSelectors, StateStackImpl } from './grammar';
+ import { IOnigLib } from './onigLib';
+ import { IRawGrammar } from './rawGrammar';
+ import { SyncRegistry } from './registry';
++import { ScopeDependencyProcessor } from './grammar/grammarDependencies';
+ import { IRawTheme, ScopeName, Theme } from './theme';
+ import { StandardTokenType } from './encodedTokenAttributes';
+ 
+@@ -51,9 +52,10 @@ export interface IGrammarConfiguration {
+ export class Registry {
+ 	private readonly _options: RegistryOptions;
+ 	private readonly _syncRegistry: SyncRegistry;
++	private readonly _ensureGrammarCache = new Map<ScopeName, Promise<void>>();
+ 
+ 	constructor(options: RegistryOptions) {
+-		// BA lean: injection contributions need the dropped dependency loader.
++		// Injection contributions stay unsupported.
+ 		if (typeof options.getInjections === "function") throw new Error("VTM_LEAN_INJECTIONS");
+ 		this._options = options;
+ 		this._syncRegistry = new SyncRegistry(Theme.createFromRawTheme(options.theme, options.colorMap), options.onigLib);
+@@ -75,13 +77,30 @@ export class Registry {
+ 	}
+ 
+ 	public async loadGrammar(initialScopeName: ScopeName): Promise<IGrammar | null> {
+-		if (this._syncRegistry.has(initialScopeName) === false) {
+-			const grammar = await this._options.loadGrammar(initialScopeName);
+-			if (grammar) this._syncRegistry.addGrammar(grammar, undefined);
++		await this._loadSingleGrammar(initialScopeName);
++		if (this._syncRegistry.has(initialScopeName) === false) return null;
++		const dependencyProcessor = new ScopeDependencyProcessor(this._syncRegistry.loaded, initialScopeName);
++		while (dependencyProcessor.Q.length > 0) {
++			await Promise.all(dependencyProcessor.Q.map((request) => this._loadSingleGrammar(request.scopeName)));
++			dependencyProcessor.processQueue();
+ 		}
+ 		return this._syncRegistry.grammarForScopeName(initialScopeName, 0, null, null, null);
+ 	}
+ 
++	private _loadSingleGrammar(scopeName: ScopeName): Promise<void> {
++		let pending = this._ensureGrammarCache.get(scopeName);
++		if (pending === undefined) {
++			pending = this._doLoadSingleGrammar(scopeName);
++			this._ensureGrammarCache.set(scopeName, pending);
++		}
++		return pending;
++	}
++
++	private async _doLoadSingleGrammar(scopeName: ScopeName): Promise<void> {
++		const grammar = await this._options.loadGrammar(scopeName);
++		if (grammar) this._syncRegistry.addGrammar(grammar, undefined);
++	}
++
+ 	public async addGrammar(rawGrammar: IRawGrammar, injections: string[] = [], initialLanguage: number = 0, embeddedLanguages: IEmbeddedLanguagesMap | null = null): Promise<IGrammar> {
+ 		if (injections.length !== 0) throw new Error("VTM_LEAN_INJECTIONS");
+ 		this._syncRegistry.addGrammar(rawGrammar, injections);
+diff --git ba4/registry.ts included/registry.ts
+index 122e22e..c1a9bef 100644
+--- ba4/registry.ts
++++ included/registry.ts
+@@ -59,9 +59,15 @@ export class SyncRegistry implements IGrammarRepository, IThemeProvider {
+ 		return this._rawGrammars.has(scopeName);
+ 	}
+ 
++	/** The registered grammars behind a lookup that returns undefined for an unknown scope, for the dependency walk. */
++	public readonly loaded: IGrammarRepository = {
++		lookup: (scopeName) => this._rawGrammars.get(scopeName),
++		injections: (scopeName) => this.injections(scopeName),
++	};
++
+ 	public lookup(scopeName: ScopeName): IRawGrammar | undefined {
+ 		const g = this._rawGrammars.get(scopeName);
+-		// BA lean: no dependency loader, so an external grammar fails closed instead of being skipped.
++		// A scope the loader never supplied fails closed where the release skips the include.
+ 		if (g === undefined) throw new Error('VTM_LEAN_EXTERNAL_GRAMMAR');
+ 		return g;
+ 	}

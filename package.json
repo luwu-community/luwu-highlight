@@ -1,0 +1,25 @@
+{
+  "name": "luwu-highlight",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "check": "bun tools/check.ts",
+    "typecheck": "bun tools/check.ts --only typecheck",
+    "build:demo": "bun packages/loader/tools/build.ts",
+    "serve:demo": "bun packages/loader/tools/serve.ts 4321"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.62.1",
+    "terser": "5.31.6",
+    "typescript": "6.0.3",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

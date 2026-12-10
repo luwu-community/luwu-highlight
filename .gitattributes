@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wasm binary
+*.bin binary
+tools/corpus/** -text
+packages/provider/grammar/** -text
+packages/provider/generated/** -text
+packages/provider/reference/landed/generated/** -text

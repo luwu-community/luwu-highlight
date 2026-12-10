@@ -1,0 +1,115 @@
+{
+ "target": "json",
+ "assetG": {
+  "file": "json-asset-g.json",
+  "keyListHash": "19:6ca7c6bc8ba70758"
+ },
+ "pin": {
+  "sha256": "245fad3ed2bc303623ecffab523ade776ee50610152e7a6a4ab8eb136a0ee8f6",
+  "byteLength": 7651,
+  "identity": [
+   "luwu-asset-g",
+   1,
+   "d7238f1cc9033993b9816b0945cab4bb8ea108de0399663c551f28f913e94c70",
+   "luwu-ascii-lexical-v1"
+  ],
+  "artifact": {
+   "sha256": "245fad3ed2bc303623ecffab523ade776ee50610152e7a6a4ab8eb136a0ee8f6",
+   "payloadSha256": "0e5eac51d869f1ef4b0ae7e9ea95e5290ef400a80256f0c3e2022b861e361cc9",
+   "byteLength": 7651
+  }
+ },
+ "grammars": [
+  {
+   "scopeName": "source.json",
+   "path": "grammar/vscode-json/JSON.tmLanguage.json",
+   "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSON.tmLanguage.json",
+   "sha256Lf": "d7238f1cc9033993b9816b0945cab4bb8ea108de0399663c551f28f913e94c70",
+   "gitBlob": "b53febdc8ad188b23b2ff42d9f5ff4eca6997531",
+   "bytesLf": 5084
+  },
+  {
+   "scopeName": "source.json.comments",
+   "path": "grammar/vscode-json/JSONC.tmLanguage.json",
+   "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSONC.tmLanguage.json",
+   "root": true,
+   "sha256Lf": "9f927bb3aa53e66efc3cace9d2fa1185822b2adfa3f4a9299e7c078f136e1ee2",
+   "gitBlob": "ae5430630f65176c4d97999859d3c85a4f8d1b5b",
+   "bytesLf": 5350
+  }
+ ],
+ "omittedFields": {
+  "grammar": [
+   "information_for_contributors",
+   "fileTypes",
+   "name",
+   "comment"
+  ],
+  "rule": [
+   "comment"
+  ]
+ },
+ "tools": {
+  "oniguruma-to-es": "4.3.6",
+  "vscode-textmate": "9.3.2",
+  "vscode-oniguruma": "2.0.1",
+  "onigWasmSha256": "76ebc1f0d87b2e7449a45ff3cd1a1546a9f05f54bdac44ee03e8a2b8348897be",
+  "onigPrefix": "(?WDS)",
+  "conversionPolicy": {
+   "flags": "WDS",
+   "accuracy": "strict",
+   "global": true,
+   "hasIndices": true,
+   "target": "ES2024",
+   "rules": {
+    "allowOrphanBackrefs": true,
+    "captureGroup": true
+   }
+  }
+ },
+ "plans": {
+  "keys": 19,
+  "native": 19,
+  "bounded": 0,
+  "dynamic": 0,
+  "unreachable": 0,
+  "fallback": 0,
+  "sameAsKey": 12
+ },
+ "bounded": [],
+ "dynamic": [],
+ "fallback": [],
+ "closure": {
+  "rulesCreated": 70,
+  "scannedSources": 19,
+  "perLineSources": 0
+ },
+ "facts": {
+  "alternatives": 19,
+  "byMode": {
+   "native": 19,
+   "guarded": 0,
+   "dynamic": 0
+  },
+  "wholeAccepted": 0,
+  "literals": 9,
+  "digest": "b4617774326c2112ee4bc987e88a12e5007ae9befdeda1a69711742ba00dd6c4"
+ },
+ "gates": {
+  "subjects": {
+   "seed": 7,
+   "all": 1500,
+   "scannable": 1229
+  },
+  "differential": {
+   "tests": 418000,
+   "matches": 77545,
+   "failures": 0
+  },
+  "analysis": {
+   "tests": 531658,
+   "matches": 78408,
+   "failures": 0
+  }
+ }
+}

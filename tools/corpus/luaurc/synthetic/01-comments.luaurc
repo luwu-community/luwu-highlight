@@ -1,0 +1,25 @@
+/// Three slashes start a comment, as two do
+{ // after the brace
+	// on a line of its own
+	"languageMode": "nonstrict", // after a value
+	"lint": { // inside an object
+		"*": false // before the closing brace
+	} // after it
+	,
+	"globals": [ // in an array
+		"a", // between items
+		"b"
+	],
+	"url": "https://example.com/path", // slashes inside a string are text
+	'path': '//not a comment'
+}
+// after the root
+//= a different token, which the reader refuses, so not a comment
+/* a block comment is refused */
+-- a Luau comment is refused
+# a hash is refused
+//"a comment holding a string": true
+// a comment ending in a backslash \
+"after the backslash comment": true
+//
+////

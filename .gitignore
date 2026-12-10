@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Build output written into the demo app and the loader
+apps/demo/public/_astro/
+apps/demo/public/_headers
+apps/demo/src/generated/
+packages/codemirror/demo/dist/
+
+# Check results and scratch
+check-results/
+.scratch/

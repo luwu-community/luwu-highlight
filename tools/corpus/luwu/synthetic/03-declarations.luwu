@@ -1,0 +1,51 @@
+--!nocheck
+-- Definition-file declarations: declare, extern types, type functions and table type modifiers.
+
+declare function warn(...: any): ()
+declare function typeof<T>(value: T): string
+declare function __index(t: { [string]: any }, key: string): any
+declare shared: { [string]: any }
+declare _VERSION_NAME: string
+	declare indented: number
+
+declare extern type Instance with
+	Name: string
+	Parent: Instance?
+	function FindFirstChild(self, name: string, recursive: boolean?): Instance?
+	function IsA(self, className: string): boolean
+end
+
+declare extern type BasePart extends Instance with
+	Position: vector
+	Size: vector
+	Anchored: boolean
+end
+
+extern type Model<T> extends Roblox.Instance with
+	PrimaryPart: T?
+end
+
+extern type Summary extends Base
+end
+
+type function keysOf(t: type, ...: type)
+	local keys = {}
+	for k in t:properties() do
+		table.insert(keys, k)
+	end
+	return types.unionof(table.unpack(keys))
+end
+
+export type function partialOf(t)
+	return t
+end
+
+type ReadOnly = { read name: string, read [string]: number }
+type WriteOnly = { write count: number; write [number]: string }
+type Pair<K = string, V = number> = { key: K, value: V }
+type Flag = true | false
+type Handler = (sender: Instance, args: { any }) -> boolean
+type Lookup = typeof(setmetatable({}, {}))
+type Maybe<T> = T?
+type Both = Pair<string> & { extra: never }
+type Unknown = unknown | buffer | thread | vector | integer

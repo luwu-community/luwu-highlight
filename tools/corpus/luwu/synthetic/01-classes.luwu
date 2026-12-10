@@ -1,0 +1,103 @@
+--!strict
+--!nolint LocalShadow UnknownGlobal
+-- Classes: POD and heavy forms, primary constructors, access specifiers, const members and defaults.
+
+class Empty end
+
+class Cat
+	name: string
+	age: number = 0
+	function meow(self)
+		print(`{self.name} says meow!`)
+	end
+end
+
+const taz = Cat { name = "Taz", age = 14 }
+
+class Dog(name: string, age: number)
+	function bark(self)
+		print(`{self.name} barked!`)
+	end
+end
+
+export class Rounding(
+	top = vector.create(15, 15),
+	bottom = vector.create(15, 15)
+)
+	function zero(): Rounding
+		return Rounding(vector.zero, vector.zero)
+	end
+
+	function is_positive(self): boolean
+		return self.top.x > 0 and self.top.y > 0 and self.bottom.x > 0 and self.bottom.y > 0
+	end
+end
+
+class Account private (public const holder: string, private balance: number = 0, const opened = os.time())
+	public MAX_BALANCE = 1_000_000
+	private const FEE: number = 2.5
+	public const id: string
+	private history: { number }
+
+	public function deposit(self, amount: number): boolean
+		if self.balance + amount > Account.MAX_BALANCE then
+			return false
+		end
+		self.balance += amount
+		table.insert(self.history, amount)
+		return true
+	end
+
+	private function charge(self)
+		self.balance -= self.FEE
+	end
+
+	public function __tostring(self): string
+		return `Account({self.holder}, {self.balance})`
+	end
+end
+
+class SshKey public (public const public_key: string, private const private_key: string, comment = "")
+end
+
+class List<T = any>
+	private inner: { T }
+	private count: number
+
+	private function __init(self, initial: { T }?, capacity: number)
+		self.inner = initial or table.create(capacity)
+		self.count = #self.inner
+	end
+
+	public function with_capacity(cap: number): List<T>
+		return List(nil, cap)
+	end
+
+	public function push(self, value: T)
+		self.count += 1
+		self.inner[self.count] = value
+	end
+end
+
+class Symbol(name: string) end
+
+class SecretSymbol private (name: string)
+	private name
+	public function new() return SecretSymbol(get_random_name()) end
+	public function is_same_symbol(self, other: Symbol | SecretSymbol)
+		if class.isinstance(other, Symbol) then
+			return false
+		end
+		return self.name == other.name
+	end
+end
+
+declare class Instance
+declare export class Part
+
+local cat = Cat { name = "Mittens" }
+assert(class.isinstance(cat, Cat))
+assert(not class.isinstance(nil, Cat))
+local unset = cat.age == none
+public LIMIT = 10
+private SECRET: string = "hunter2"

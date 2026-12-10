@@ -1,0 +1,10 @@
+{
+	"true": true, "false": false,
+	"null": null, "nil": nil,
+	"numbers": [0, -1, 1.5, 1e9, 0x10, 0b101, 1_000, .5, Infinity, NaN],
+	"words": [truex, xtrue, true_, True, FALSE, yes, false1],
+	"nested": {"a": {"b": {"c": [[[{"d": [true]}]]]}}},
+	"trailing": [true, false,],
+	"empty": {}, "empty array": [],
+	"glued":true,'glued single':false,"g":"h"
+}

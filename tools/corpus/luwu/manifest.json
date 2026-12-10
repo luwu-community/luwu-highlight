@@ -1,0 +1,1743 @@
+{
+ "description": "Luwu highlighter exactness corpus. Lines count what the token hash tokenizes: the text split on \\n, so a trailing newline adds one empty line.",
+ "upstreamLicenses": [
+  {
+   "file": "upstream/luwu-aa8a44d/LICENSE.txt",
+   "sha256": "799808e8fa1fb87b9bb0c6ccc1a98df89bec552b0f5bdf872c3718c03b980e63"
+  },
+  {
+   "file": "upstream/luwu-faed473/LICENSE.txt",
+   "sha256": "799808e8fa1fb87b9bb0c6ccc1a98df89bec552b0f5bdf872c3718c03b980e63"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/LICENSE.txt",
+   "sha256": "799808e8fa1fb87b9bb0c6ccc1a98df89bec552b0f5bdf872c3718c03b980e63"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/LICENSE.txt",
+   "sha256": "799808e8fa1fb87b9bb0c6ccc1a98df89bec552b0f5bdf872c3718c03b980e63"
+  }
+ ],
+ "files": [
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 2611,
+   "bytes": 84127,
+   "sha256": "00addabd98dbc9e5439131ea929a8997453faa57aabf7894206225edc340d66c"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_export_hoisting.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_export_hoisting.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 50,
+   "bytes": 1709,
+   "sha256": "28f7aba2a9fb07eb96c3eec7896b17a8bcb916e022d3fc0a18d9755af4c0aa25"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_fixes_compiler.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_fixes_compiler.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 749,
+   "bytes": 21093,
+   "sha256": "07708ff155986244bd9dfaa6d0a096505ffc69c441737cda922ed736264c2110"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_fixes_ncg.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_fixes_ncg.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 241,
+   "bytes": 7414,
+   "sha256": "a272c85ed88e24b212342757038a9ad703e6a2aaf77189ac9cc5684c45dce423"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_fixes_vm.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_fixes_vm.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 403,
+   "bytes": 12955,
+   "sha256": "9b6891c2539a854ef8afa0a0762b7bdf4d975cc62295379c2a3062c7bf3fe627"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_inlining.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_inlining.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 795,
+   "bytes": 26455,
+   "sha256": "f50efe1ca97ed0e2c67ef63af509b792427000626b38461a6da0212cc6a38ffe"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/classes_ncg.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/classes_ncg.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 699,
+   "bytes": 22495,
+   "sha256": "c9a75a51c9341c8b350484d9f68eca746fa42e05cbd16e2a6dee0324f7b5503a"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/cursed_classes.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/cursed_classes.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 770,
+   "bytes": 25689,
+   "sha256": "c05914cfcf0594ec4c4e9c7e879dc5fce9c2ff917956f51a3eb9a7a108ac38c3"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/defaultarg.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/defaultarg.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 90,
+   "bytes": 2071,
+   "sha256": "9d3331a0b8ab58e2a0e0d9602efbf7376e1399f9682b0bfa7af8ac305a563cd9"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/destructuring.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/destructuring.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 116,
+   "bytes": 3043,
+   "sha256": "7decb4c8db937efcf3f5bbd4c4c3fecec659da92c26bb6405581ced53316ac62"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/exportclasses.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/exportclasses.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 36,
+   "bytes": 1198,
+   "sha256": "932f05cafe347a4f8b463c3b1bf3a182b53d088ba1f57645c9fa7a5e1e2f441c"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/none.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/none.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 40,
+   "bytes": 759,
+   "sha256": "1c2d967eb3b2ffba5d95060494379640c741393df72580dadc15bb88dc9b9113"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/traits.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/traits.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 786,
+   "bytes": 25743,
+   "sha256": "c863dcb2f72e536fba0b01f5e71914f9cb5f2456573f8cad03f4b4c60f889352"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/conformance/traits_debugger.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/conformance/traits_debugger.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 21,
+   "bytes": 757,
+   "sha256": "6bade3e2c43707c49d2aeb83ca30c5e3252f973d0af74757a08644f9c69ba4bd"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "dda73d84fbabad0d2771f61ba8cc335b8bcc8e782d2134d430d47b6637ae9849"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/require/without_config/luwu/init.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/require/without_config/luwu/init.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 33,
+   "sha256": "1df449326068a480ca0625b521eeca077d07750b12db8fdf5cc0354b8e8a52f6"
+  },
+  {
+   "file": "upstream/luwu-aa8a44d/tests/require/without_config/luwu_dependency.luwu",
+   "source": "luwu-community/luwu@aa8a44dce0c9a11d414d3b8a4a10e37ada76dae9:tests/require/without_config/luwu_dependency.luwu",
+   "license": "MIT (upstream/luwu-aa8a44d/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "34fad69ecfcd2ea3bf8349435273083bd2907ef24ecc5b7e18cc6d9f990eb81e"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/ast_usability/add_trait.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/ast_usability/add_trait.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 195,
+   "bytes": 5791,
+   "sha256": "55742c97c5650323480c9cd5d4780af5bae89ba3e2d84c25c137785a4ef6b10a"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/ast_usability/seal_fs_migration.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/ast_usability/seal_fs_migration.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 568,
+   "bytes": 20071,
+   "sha256": "e68308264e4d421ab0157bf2f6e5d5e813fe5be3fbeba7e75d8efa4d8a8dcbfc"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/buffer_batched.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/buffer_batched.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 311,
+   "bytes": 10122,
+   "sha256": "b502ee3e7963942886f9e467fdd951251ad18b770242625acb6083017724d568"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/class_members.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/class_members.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 133,
+   "bytes": 5416,
+   "sha256": "c12731a4b6d8cc274a11c5cc9d4a7d4c4f28918554f9dca9e79b9648cb8d04b9"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 2652,
+   "bytes": 85565,
+   "sha256": "365bff7173a35775395a9f18381490d0098d6d12fabfb38ba683afe147dd88bd"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_export_hoisting.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_export_hoisting.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 50,
+   "bytes": 1709,
+   "sha256": "28f7aba2a9fb07eb96c3eec7896b17a8bcb916e022d3fc0a18d9755af4c0aa25"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_fixes_compiler.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_fixes_compiler.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 749,
+   "bytes": 21141,
+   "sha256": "fa923feb4a00f85c17146a54b170b5aa8c75ed7c4f04ce3733a290e7570cc268"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_fixes_ncg.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_fixes_ncg.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 241,
+   "bytes": 7414,
+   "sha256": "a272c85ed88e24b212342757038a9ad703e6a2aaf77189ac9cc5684c45dce423"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_fixes_vm.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_fixes_vm.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 494,
+   "bytes": 16357,
+   "sha256": "22285a7d4c1d1a9e4f5f6c6531ea6199d36adcdc1e8d851051f52f06437a452d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_inlining.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_inlining.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 795,
+   "bytes": 26455,
+   "sha256": "f50efe1ca97ed0e2c67ef63af509b792427000626b38461a6da0212cc6a38ffe"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_ncg.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_ncg.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 1017,
+   "bytes": 31672,
+   "sha256": "bf58eeb87d33ff58cd0f47af1210786485a3913189e2114b6a5caaf4e01c0c0e"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/classes_opaque.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/classes_opaque.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 70,
+   "bytes": 2300,
+   "sha256": "7965f09f5e0cc5c9b064d5c538c47222cece7c48f9e8a8205052d7d92f5b5a08"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/collections.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/collections.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 943,
+   "bytes": 32109,
+   "sha256": "1818a741e25a0e75c5f450bac9bb8bc8375104a280f903ae3de65d18b5bee896"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/collections_fastpaths.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/collections_fastpaths.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 662,
+   "bytes": 21224,
+   "sha256": "7fb1818a8a7cdad8e4513a5f7f9a75b80c338bcc7ffa3f0c1d18100d5871d066"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/collections_unfolding.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/collections_unfolding.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 185,
+   "bytes": 6248,
+   "sha256": "4e3ed79a3b8617bfcb980d49120f3f62403fba034f53ed4cab6f5e8ee9558cce"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/cursed_classes.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/cursed_classes.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 941,
+   "bytes": 31991,
+   "sha256": "d1c8a01aa53de8013fb7cd830785d07dc4418a9d36ad3b8b003f74ba5405ffaf"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/defaultarg.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/defaultarg.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 90,
+   "bytes": 2071,
+   "sha256": "9d3331a0b8ab58e2a0e0d9602efbf7376e1399f9682b0bfa7af8ac305a563cd9"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/destructuring.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/destructuring.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 337,
+   "bytes": 10033,
+   "sha256": "4f1bf7bdacb4ee7d57cfa1b45f0dee16e24fbc66e84cc31ae01dda83334d0ef3"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/do_expr.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/do_expr.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 838,
+   "bytes": 24460,
+   "sha256": "0de90fe7429093fc6096bcdb8de2f47c2042076a57aa9334233bc1e18054d75b"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/do_expr_cursed.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/do_expr_cursed.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 319,
+   "bytes": 9117,
+   "sha256": "f0b79e8123e9df05d8b51bbb281b9182a2884fbd7fae63e01c3c53b648dff7d0"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/exportclasses.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/exportclasses.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 36,
+   "bytes": 1198,
+   "sha256": "932f05cafe347a4f8b463c3b1bf3a182b53d088ba1f57645c9fa7a5e1e2f441c"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/if_local.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/if_local.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 659,
+   "bytes": 17827,
+   "sha256": "0c9439f8944a9ea4291a841d4e24e0fd3c0bbd84070afe3b3d8549a024a2c61c"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/integer_library.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/integer_library.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 377,
+   "bytes": 17015,
+   "sha256": "3e7a3e0942aa44259a319d70f288492a5e8797cd8d66b9545eb5acb7d63c2759"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/integers.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/integers.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 257,
+   "bytes": 11896,
+   "sha256": "cabe8dd2571cd28d803a5de95000bc35ac4258cd0834e8dd6964adf0e9e9e68a"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/loop_when.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/loop_when.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 308,
+   "bytes": 8001,
+   "sha256": "56d5365459411fa4f225e51969b268f51bfd7559c678488ca67cc43a0f536201"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/match.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/match.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 593,
+   "bytes": 19233,
+   "sha256": "67ecaa017c7b4b48b5c4a43f103e3f05b50441aa965dacd673a6fde3d9059f8d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/none.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/none.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 40,
+   "bytes": 759,
+   "sha256": "1c2d967eb3b2ffba5d95060494379640c741393df72580dadc15bb88dc9b9113"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/ok_guards.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/ok_guards.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 99,
+   "bytes": 2759,
+   "sha256": "7d6c88e924609dfd1303aa20087c6eb444829c21cc587b512823d6e98e1eaba9"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/ok_operators.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/ok_operators.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 604,
+   "bytes": 15472,
+   "sha256": "bba0643163a2a09f1eb794c971d50305e4f723f3c370e15ad0187ba50703c255"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/option_result.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/option_result.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 209,
+   "bytes": 7942,
+   "sha256": "e8c0190aafd57f5ebda7985975a3a42947271cbb9ca7c044569cfc707a1bd318"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/push_pop.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/push_pop.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 332,
+   "bytes": 7881,
+   "sha256": "6bf4bb438283fc07b15e08e607b06d2d963b97902b0d9c55415f7bd5aa9cbdec"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/table_comprehensions.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/table_comprehensions.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 567,
+   "bytes": 18867,
+   "sha256": "7f0a3c1c8794cb6a2b098234bf986aa780c418426ac90954b5ece3bdb4403a9e"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/table_function_fields.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/table_function_fields.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 42,
+   "bytes": 1006,
+   "sha256": "374bb577bb50e5b5735e85db43daf47e0a2e63fe19a095f7016af49b282c2b5f"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/traits.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/traits.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 1955,
+   "bytes": 66998,
+   "sha256": "d055cb73a51223d933e52c1240032ac3a09b4b3d1835d830d18f5b206c27775d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/traits_debugger.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/traits_debugger.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 21,
+   "bytes": 757,
+   "sha256": "6bade3e2c43707c49d2aeb83ca30c5e3252f973d0af74757a08644f9c69ba4bd"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 264,
+   "bytes": 9453,
+   "sha256": "c750977f8dd19598d40d17f1c6d819c9043fef3cd4aaf16c0d354c2c27662a1f"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_do.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_do.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 127,
+   "bytes": 3691,
+   "sha256": "c545b4ee00fa7185d8fc457af2ca07969b2caff2e551037deaffe98f5620c415"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_errors.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_errors.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 343,
+   "bytes": 11838,
+   "sha256": "c55e1a1ad3b53d63987193f6612241617a24b1369e13be8fba9cf733f0161ef7"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_inlined.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_inlined.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 24,
+   "bytes": 723,
+   "sha256": "a4ebada3d942fb2ff2153ca26113f4833a15d5033eb4c222a0ed4e1d65d6e2f8"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_match.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_match.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 57,
+   "bytes": 1882,
+   "sha256": "625f7936c359c0db3608503935baae94997a0574d2ee8c9569b9d8511f249355"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_match_registers.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_match_registers.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 199,
+   "bytes": 5717,
+   "sha256": "8ef2f4428833600bf89e366b63494b8770e20173642214f6a92f72abefbee876"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_variants.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_variants.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 83,
+   "bytes": 2555,
+   "sha256": "0fc60d2e36142f16abfb333639ac3cb560a69d67c7ae2fd2a709e81242de3099"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/conformance/try_when.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/conformance/try_when.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 102,
+   "bytes": 2829,
+   "sha256": "55a5a43be549513a38aa74a49b3d08a1338f842b5d5d4ba5db362a7ee4499708"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "dda73d84fbabad0d2771f61ba8cc335b8bcc8e782d2134d430d47b6637ae9849"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_alias.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_alias.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 36,
+   "sha256": "b840dec7d370478a736249265bdb5b903985db4cd51cfe56fbfd99606712741e"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_alias2.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_alias2.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 26,
+   "sha256": "dc3bbcaa7a7676560460108e3861feb17cc11d0adee6dd5f2a435407e6a7cac3"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_class.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_class.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 33,
+   "bytes": 703,
+   "sha256": "bf46f0c936c2a93f18b389f3c67d46374d53721d5108923bd98623c9a09f3b6b"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_const_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_const_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 77,
+   "sha256": "e5c6c2fac2b3a237efa90735facaa23b45d24bf12d31fa2c3aeb96fff7fc7ba9"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 4,
+   "bytes": 37,
+   "sha256": "527ced4285432bbf024969aadd8f82e5b5d960fc0a75ed9c888cd6d9ab2c10f1"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 209,
+   "sha256": "fc1d132d7e81e8cfd40151c2f29c4069986bc2e21fc2e8aa9e09f3570156b120"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_function.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_function.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 225,
+   "sha256": "beef65b1137577c2e575778a8254fa5052ba21ec530f90290b95820671c2c693"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 75,
+   "sha256": "1a8464d3ca3d51c4b995d7e742e0081c4320aa84b9408ca00f30334b47fde235"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 131,
+   "sha256": "0aa8cbdd9bc132dc30d38d44e5bb9329b49a701609f03aa0d6f18dba553bc26d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 79,
+   "sha256": "65cf2be6e70c86be7b1d1da4399aee961847c43be09b2a5044b0d58e5f8f8bc9"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 109,
+   "sha256": "4ce5167b4b9b4eb73e25ac89129b3b16e17f9a4bb09094a9e6c4b8c954f4403a"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 9,
+   "bytes": 162,
+   "sha256": "ada1a86386341a276f643eb7dc09b826e4b440a7d358fd2fa86f75878f4a9d63"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 90,
+   "sha256": "b2cf5e712714c3f29b1b01c9448b59f92715a70dd54a454351885bd90487d80a"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 82,
+   "sha256": "ab341913612059cd3c87a8495d4fbbfeff52da432fc1cb10be09c487d2756172"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 279,
+   "sha256": "f520a5809703e9024832a5fe7505838621867d1b32af4c7b98ff26d5847c1236"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_mixed.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_mixed.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 17,
+   "bytes": 331,
+   "sha256": "06bb99e582ab7cfb39149cf85cb16921f84c2eaca5cefa9a9a4ffa1a6891bbac"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 81,
+   "sha256": "f0a1f2499ad0787e1f308d68b2e44d0f11adf6fefe196bc3f1a76784f1d42e01"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 11,
+   "bytes": 171,
+   "sha256": "a542cd0ba39ab74c2cf29fcedebd2930ad53510a335bbe256d7d0e3e66e7cda3"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 10,
+   "bytes": 206,
+   "sha256": "af0186bfb5258a994a4cfe75ea8878f9a2870595dbd37e1058913671ce8fe5cb"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 259,
+   "sha256": "0f5578fb3b618624018d3cbc0fd0fa6529e3284f92244c9cacb82c1f19a75ab3"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 14,
+   "bytes": 249,
+   "sha256": "2d1c14a5d23783cb66c8262c61ca1444e317492a279fb6dc47ee922d00a93faa"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_value.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_value.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 102,
+   "sha256": "2d4a20e64496ec98df8f03323d3cd5f0a16b95bb8fd41b0a9f7a33c13853773b"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 188,
+   "sha256": "052072dd4e63250ea024532e3c2224a3a584f6544d2125389f76fceaab1d582d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/export_keyword/require_export_class.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/export_keyword/require_export_class.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 28,
+   "bytes": 1012,
+   "sha256": "0c630d1e5b0f2796705df8487fb926159b9415ecb58ad870c10d3c2282d8767d"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/luwu/init.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/luwu/init.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 33,
+   "sha256": "1df449326068a480ca0625b521eeca077d07750b12db8fdf5cc0354b8e8a52f6"
+  },
+  {
+   "file": "upstream/luwu-c715cd8/tests/require/without_config/luwu_dependency.luwu",
+   "source": "luwu-community/luwu@c715cd8e9f98e5383563e897d4f851a7b0a3b7c5:tests/require/without_config/luwu_dependency.luwu",
+   "license": "MIT (upstream/luwu-c715cd8/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "34fad69ecfcd2ea3bf8349435273083bd2907ef24ecc5b7e18cc6d9f990eb81e"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/buffer_batched.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/buffer_batched.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 311,
+   "bytes": 10122,
+   "sha256": "b502ee3e7963942886f9e467fdd951251ad18b770242625acb6083017724d568"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/class_members.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/class_members.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 133,
+   "bytes": 5416,
+   "sha256": "c12731a4b6d8cc274a11c5cc9d4a7d4c4f28918554f9dca9e79b9648cb8d04b9"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 2652,
+   "bytes": 85424,
+   "sha256": "4eb86d48142dc80168aa0b596eb933e1ffb1158a6f317898a155559e922abe49"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_export_hoisting.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_export_hoisting.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 50,
+   "bytes": 1709,
+   "sha256": "28f7aba2a9fb07eb96c3eec7896b17a8bcb916e022d3fc0a18d9755af4c0aa25"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_fixes_compiler.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_fixes_compiler.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 749,
+   "bytes": 21093,
+   "sha256": "07708ff155986244bd9dfaa6d0a096505ffc69c441737cda922ed736264c2110"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_fixes_ncg.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_fixes_ncg.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 241,
+   "bytes": 7414,
+   "sha256": "a272c85ed88e24b212342757038a9ad703e6a2aaf77189ac9cc5684c45dce423"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_fixes_vm.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_fixes_vm.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 494,
+   "bytes": 16357,
+   "sha256": "22285a7d4c1d1a9e4f5f6c6531ea6199d36adcdc1e8d851051f52f06437a452d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_inlining.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_inlining.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 795,
+   "bytes": 26455,
+   "sha256": "f50efe1ca97ed0e2c67ef63af509b792427000626b38461a6da0212cc6a38ffe"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/classes_ncg.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/classes_ncg.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 765,
+   "bytes": 24323,
+   "sha256": "822393af17f02e3e3f051f5d17674592a5272c6047f8e6f379c23b92adcd235d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/collections.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/collections.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 936,
+   "bytes": 31659,
+   "sha256": "c7ca0e6068e10dc5aa46af7002534a7b9f9c67088aa74a105c599abd1ab9e225"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/collections_fastpaths.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/collections_fastpaths.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 662,
+   "bytes": 21224,
+   "sha256": "7fb1818a8a7cdad8e4513a5f7f9a75b80c338bcc7ffa3f0c1d18100d5871d066"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/collections_unfolding.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/collections_unfolding.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 185,
+   "bytes": 6248,
+   "sha256": "4e3ed79a3b8617bfcb980d49120f3f62403fba034f53ed4cab6f5e8ee9558cce"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/cursed_classes.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/cursed_classes.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 941,
+   "bytes": 31992,
+   "sha256": "78545d97fdf965081c55e16701444b33014319371aeb3d0cd272a8588e96919d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/defaultarg.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/defaultarg.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 90,
+   "bytes": 2071,
+   "sha256": "9d3331a0b8ab58e2a0e0d9602efbf7376e1399f9682b0bfa7af8ac305a563cd9"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/destructuring.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/destructuring.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 337,
+   "bytes": 9977,
+   "sha256": "581569896dd229a0a4c74ef0f1f3dc428350f862f8b6817f48484d3395561041"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/do_expr.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/do_expr.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 838,
+   "bytes": 24460,
+   "sha256": "0de90fe7429093fc6096bcdb8de2f47c2042076a57aa9334233bc1e18054d75b"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/do_expr_cursed.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/do_expr_cursed.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 319,
+   "bytes": 9117,
+   "sha256": "f0b79e8123e9df05d8b51bbb281b9182a2884fbd7fae63e01c3c53b648dff7d0"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/exportclasses.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/exportclasses.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 36,
+   "bytes": 1198,
+   "sha256": "932f05cafe347a4f8b463c3b1bf3a182b53d088ba1f57645c9fa7a5e1e2f441c"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/if_local.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/if_local.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 659,
+   "bytes": 17827,
+   "sha256": "0c9439f8944a9ea4291a841d4e24e0fd3c0bbd84070afe3b3d8549a024a2c61c"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/loop_when.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/loop_when.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 308,
+   "bytes": 8001,
+   "sha256": "56d5365459411fa4f225e51969b268f51bfd7559c678488ca67cc43a0f536201"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/match.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/match.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 545,
+   "bytes": 17452,
+   "sha256": "915c40360417a2b8622ef5c807bf859dadfc6f8a57401fc3dfa87e3c04df7b0b"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/none.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/none.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 40,
+   "bytes": 759,
+   "sha256": "1c2d967eb3b2ffba5d95060494379640c741393df72580dadc15bb88dc9b9113"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/option_result.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/option_result.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 202,
+   "bytes": 7597,
+   "sha256": "571c5c11a6a665f0d5161a33798d3921cacee555b56167c5a8c11fccf5bb563d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/push_pop.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/push_pop.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 332,
+   "bytes": 7881,
+   "sha256": "6bf4bb438283fc07b15e08e607b06d2d963b97902b0d9c55415f7bd5aa9cbdec"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/table_comprehensions.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/table_comprehensions.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 510,
+   "bytes": 16747,
+   "sha256": "8eb3139a80d9d8aac61b33c98c6a83d703d7164b101f66c86b8006dcdcc1f355"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/table_function_fields.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/table_function_fields.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 42,
+   "bytes": 1006,
+   "sha256": "374bb577bb50e5b5735e85db43daf47e0a2e63fe19a095f7016af49b282c2b5f"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/traits.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/traits.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 1318,
+   "bytes": 43118,
+   "sha256": "656b38ecc397a37c968d43d840ebf50a0def22596a33609332131850b8ae9a53"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/traits_debugger.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/traits_debugger.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 21,
+   "bytes": 757,
+   "sha256": "6bade3e2c43707c49d2aeb83ca30c5e3252f973d0af74757a08644f9c69ba4bd"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 259,
+   "bytes": 8899,
+   "sha256": "0268f87f9e70404cd55cc80913aa2e7fcc1380da0d88f54fd8e7ca164b162f70"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try_do.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try_do.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 127,
+   "bytes": 3691,
+   "sha256": "c545b4ee00fa7185d8fc457af2ca07969b2caff2e551037deaffe98f5620c415"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try_inlined.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try_inlined.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 24,
+   "bytes": 723,
+   "sha256": "a4ebada3d942fb2ff2153ca26113f4833a15d5033eb4c222a0ed4e1d65d6e2f8"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try_match.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try_match.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 51,
+   "bytes": 1599,
+   "sha256": "a3ae889bf53de0c05870ed8be29efab84aac203c5b301f1988f1d1cf8787a216"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try_match_registers.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try_match_registers.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 109,
+   "bytes": 3185,
+   "sha256": "db0a3468055c9a33ab43c7c8492deed8c3995361a271d7e0db18924088e5407e"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/conformance/try_variants.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/conformance/try_variants.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 82,
+   "bytes": 2498,
+   "sha256": "0acca8c4bb1b381127ac87c6c6a85f832b046916b6eac4773ab59dd5f017ff11"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "dda73d84fbabad0d2771f61ba8cc335b8bcc8e782d2134d430d47b6637ae9849"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_alias.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_alias.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 36,
+   "sha256": "b840dec7d370478a736249265bdb5b903985db4cd51cfe56fbfd99606712741e"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_alias2.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_alias2.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 26,
+   "sha256": "dc3bbcaa7a7676560460108e3861feb17cc11d0adee6dd5f2a435407e6a7cac3"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_class.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_class.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 33,
+   "bytes": 703,
+   "sha256": "bf46f0c936c2a93f18b389f3c67d46374d53721d5108923bd98623c9a09f3b6b"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_const_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_const_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 77,
+   "sha256": "e5c6c2fac2b3a237efa90735facaa23b45d24bf12d31fa2c3aeb96fff7fc7ba9"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 4,
+   "bytes": 37,
+   "sha256": "527ced4285432bbf024969aadd8f82e5b5d960fc0a75ed9c888cd6d9ab2c10f1"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 209,
+   "sha256": "fc1d132d7e81e8cfd40151c2f29c4069986bc2e21fc2e8aa9e09f3570156b120"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_function.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_function.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 225,
+   "sha256": "beef65b1137577c2e575778a8254fa5052ba21ec530f90290b95820671c2c693"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 75,
+   "sha256": "1a8464d3ca3d51c4b995d7e742e0081c4320aa84b9408ca00f30334b47fde235"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 131,
+   "sha256": "0aa8cbdd9bc132dc30d38d44e5bb9329b49a701609f03aa0d6f18dba553bc26d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 79,
+   "sha256": "65cf2be6e70c86be7b1d1da4399aee961847c43be09b2a5044b0d58e5f8f8bc9"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 109,
+   "sha256": "4ce5167b4b9b4eb73e25ac89129b3b16e17f9a4bb09094a9e6c4b8c954f4403a"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 9,
+   "bytes": 162,
+   "sha256": "ada1a86386341a276f643eb7dc09b826e4b440a7d358fd2fa86f75878f4a9d63"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 90,
+   "sha256": "b2cf5e712714c3f29b1b01c9448b59f92715a70dd54a454351885bd90487d80a"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 82,
+   "sha256": "ab341913612059cd3c87a8495d4fbbfeff52da432fc1cb10be09c487d2756172"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 279,
+   "sha256": "f520a5809703e9024832a5fe7505838621867d1b32af4c7b98ff26d5847c1236"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_mixed.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_mixed.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 17,
+   "bytes": 331,
+   "sha256": "06bb99e582ab7cfb39149cf85cb16921f84c2eaca5cefa9a9a4ffa1a6891bbac"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 81,
+   "sha256": "f0a1f2499ad0787e1f308d68b2e44d0f11adf6fefe196bc3f1a76784f1d42e01"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 11,
+   "bytes": 171,
+   "sha256": "a542cd0ba39ab74c2cf29fcedebd2930ad53510a335bbe256d7d0e3e66e7cda3"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 10,
+   "bytes": 206,
+   "sha256": "af0186bfb5258a994a4cfe75ea8878f9a2870595dbd37e1058913671ce8fe5cb"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 259,
+   "sha256": "0f5578fb3b618624018d3cbc0fd0fa6529e3284f92244c9cacb82c1f19a75ab3"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 14,
+   "bytes": 249,
+   "sha256": "2d1c14a5d23783cb66c8262c61ca1444e317492a279fb6dc47ee922d00a93faa"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_value.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_value.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 102,
+   "sha256": "2d4a20e64496ec98df8f03323d3cd5f0a16b95bb8fd41b0a9f7a33c13853773b"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 188,
+   "sha256": "052072dd4e63250ea024532e3c2224a3a584f6544d2125389f76fceaab1d582d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/export_keyword/require_export_class.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/export_keyword/require_export_class.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 28,
+   "bytes": 1012,
+   "sha256": "0c630d1e5b0f2796705df8487fb926159b9415ecb58ad870c10d3c2282d8767d"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/luwu/init.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/luwu/init.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 33,
+   "sha256": "1df449326068a480ca0625b521eeca077d07750b12db8fdf5cc0354b8e8a52f6"
+  },
+  {
+   "file": "upstream/luwu-f0bedbe/tests/require/without_config/luwu_dependency.luwu",
+   "source": "luwu-community/luwu@f0bedbe7edb6fd48e2b9247ee58cea2ae830f638:tests/require/without_config/luwu_dependency.luwu",
+   "license": "MIT (upstream/luwu-f0bedbe/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "34fad69ecfcd2ea3bf8349435273083bd2907ef24ecc5b7e18cc6d9f990eb81e"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/buffer_batched.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/buffer_batched.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 311,
+   "bytes": 10122,
+   "sha256": "b502ee3e7963942886f9e467fdd951251ad18b770242625acb6083017724d568"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 2611,
+   "bytes": 84127,
+   "sha256": "00addabd98dbc9e5439131ea929a8997453faa57aabf7894206225edc340d66c"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_export_hoisting.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_export_hoisting.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 50,
+   "bytes": 1709,
+   "sha256": "28f7aba2a9fb07eb96c3eec7896b17a8bcb916e022d3fc0a18d9755af4c0aa25"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_fixes_compiler.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_fixes_compiler.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 749,
+   "bytes": 21093,
+   "sha256": "07708ff155986244bd9dfaa6d0a096505ffc69c441737cda922ed736264c2110"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_fixes_ncg.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_fixes_ncg.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 241,
+   "bytes": 7414,
+   "sha256": "a272c85ed88e24b212342757038a9ad703e6a2aaf77189ac9cc5684c45dce423"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_fixes_vm.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_fixes_vm.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 405,
+   "bytes": 12965,
+   "sha256": "3b90209beb02018e12772bd402c3060eae7a98ee659f7f412094f6747f12760b"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_inlining.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_inlining.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 795,
+   "bytes": 26455,
+   "sha256": "f50efe1ca97ed0e2c67ef63af509b792427000626b38461a6da0212cc6a38ffe"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/classes_ncg.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/classes_ncg.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 765,
+   "bytes": 24323,
+   "sha256": "822393af17f02e3e3f051f5d17674592a5272c6047f8e6f379c23b92adcd235d"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/collections.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/collections.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 570,
+   "bytes": 17606,
+   "sha256": "cfa146d4846f40c307233ec4d1477448ff35a4f9c882ee78ea39714b2e7c0373"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/collections_unfolding.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/collections_unfolding.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 74,
+   "bytes": 2231,
+   "sha256": "50f993bc400e4225614cb924b2905f147f7815d7c511e3c9f8a994f5f1257db3"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/cursed_classes.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/cursed_classes.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 941,
+   "bytes": 31986,
+   "sha256": "f9c53da68f5091b4759625eb5a751af78fca837bfd3a768e4a420a9f7b00bfe5"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/defaultarg.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/defaultarg.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 90,
+   "bytes": 2071,
+   "sha256": "9d3331a0b8ab58e2a0e0d9602efbf7376e1399f9682b0bfa7af8ac305a563cd9"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/destructuring.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/destructuring.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 208,
+   "bytes": 5592,
+   "sha256": "b5f406155afc6530d1fc35ec1b9a47cfdca9bbc2c150f0220b06bc4dd34372aa"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/do_expr.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/do_expr.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 710,
+   "bytes": 20795,
+   "sha256": "8feb4fd7335a453c7ff38b4f085a66058a250531938a3eac12f72db43cdf1727"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/do_expr_cursed.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/do_expr_cursed.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 319,
+   "bytes": 9117,
+   "sha256": "f0b79e8123e9df05d8b51bbb281b9182a2884fbd7fae63e01c3c53b648dff7d0"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/exportclasses.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/exportclasses.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 36,
+   "bytes": 1198,
+   "sha256": "932f05cafe347a4f8b463c3b1bf3a182b53d088ba1f57645c9fa7a5e1e2f441c"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/if_local.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/if_local.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 659,
+   "bytes": 17802,
+   "sha256": "c3fa8caf4b27afae11b7bbf8fcdd4db40c707c65bbd3f4e2b4e33e567c03b5b8"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/loop_when.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/loop_when.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 308,
+   "bytes": 8001,
+   "sha256": "56d5365459411fa4f225e51969b268f51bfd7559c678488ca67cc43a0f536201"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/match.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/match.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 138,
+   "bytes": 4003,
+   "sha256": "01fbbab0c729d57247900f2e6d3727200c704b9d057f23c0b7e9982e247e62a9"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/none.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/none.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 40,
+   "bytes": 759,
+   "sha256": "1c2d967eb3b2ffba5d95060494379640c741393df72580dadc15bb88dc9b9113"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/push_pop.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/push_pop.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 332,
+   "bytes": 7881,
+   "sha256": "6bf4bb438283fc07b15e08e607b06d2d963b97902b0d9c55415f7bd5aa9cbdec"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/table_comprehensions.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/table_comprehensions.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 469,
+   "bytes": 15181,
+   "sha256": "a0edc4664a3937a800b9dc7a75a9e5771faa4df7c1e1ddd47a55f31fab126102"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/table_function_fields.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/table_function_fields.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 42,
+   "bytes": 1006,
+   "sha256": "374bb577bb50e5b5735e85db43daf47e0a2e63fe19a095f7016af49b282c2b5f"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/traits.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/traits.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 1082,
+   "bytes": 35738,
+   "sha256": "a5fb8bedc8cefd43210c698aee2e12095b629b5b8c316a98185a32ed74f08314"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/conformance/traits_debugger.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/conformance/traits_debugger.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 21,
+   "bytes": 757,
+   "sha256": "6bade3e2c43707c49d2aeb83ca30c5e3252f973d0af74757a08644f9c69ba4bd"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/ambiguous/luwu_file/dependency.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "dda73d84fbabad0d2771f61ba8cc335b8bcc8e782d2134d430d47b6637ae9849"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_alias.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_alias.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 36,
+   "sha256": "b840dec7d370478a736249265bdb5b903985db4cd51cfe56fbfd99606712741e"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_alias2.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_alias2.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 26,
+   "sha256": "dc3bbcaa7a7676560460108e3861feb17cc11d0adee6dd5f2a435407e6a7cac3"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_class.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_class.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 33,
+   "bytes": 703,
+   "sha256": "bf46f0c936c2a93f18b389f3c67d46374d53721d5108923bd98623c9a09f3b6b"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_const_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_const_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 77,
+   "sha256": "e5c6c2fac2b3a237efa90735facaa23b45d24bf12d31fa2c3aeb96fff7fc7ba9"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_freeze_local_nil_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 4,
+   "bytes": 37,
+   "sha256": "527ced4285432bbf024969aadd8f82e5b5d960fc0a75ed9c888cd6d9ab2c10f1"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_freeze_shadowing.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 209,
+   "sha256": "fc1d132d7e81e8cfd40151c2f29c4069986bc2e21fc2e8aa9e09f3570156b120"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_function.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_function.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 225,
+   "sha256": "beef65b1137577c2e575778a8254fa5052ba21ec530f90290b95820671c2c693"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_do_block_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 75,
+   "sha256": "1a8464d3ca3d51c4b995d7e742e0081c4320aa84b9408ca00f30334b47fde235"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_elseif_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 131,
+   "sha256": "0aa8cbdd9bc132dc30d38d44e5bb9329b49a701609f03aa0d6f18dba553bc26d"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_for_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 79,
+   "sha256": "65cf2be6e70c86be7b1d1da4399aee961847c43be09b2a5044b0d58e5f8f8bc9"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_function_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 109,
+   "sha256": "4ce5167b4b9b4eb73e25ac89129b3b16e17f9a4bb09094a9e6c4b8c954f4403a"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_if_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 9,
+   "bytes": 162,
+   "sha256": "ada1a86386341a276f643eb7dc09b826e4b440a7d358fd2fa86f75878f4a9d63"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_repeat_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 90,
+   "sha256": "b2cf5e712714c3f29b1b01c9448b59f92715a70dd54a454351885bd90487d80a"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_in_while_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 82,
+   "sha256": "ab341913612059cd3c87a8495d4fbbfeff52da432fc1cb10be09c487d2756172"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_internal_call.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 13,
+   "bytes": 279,
+   "sha256": "f520a5809703e9024832a5fe7505838621867d1b32af4c7b98ff26d5847c1236"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_mixed.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_mixed.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 17,
+   "bytes": 331,
+   "sha256": "06bb99e582ab7cfb39149cf85cb16921f84c2eaca5cefa9a9a4ffa1a6891bbac"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_multi_var.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 3,
+   "bytes": 81,
+   "sha256": "f0a1f2499ad0787e1f308d68b2e44d0f11adf6fefe196bc3f1a76784f1d42e01"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_mutual_recursion.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 11,
+   "bytes": 171,
+   "sha256": "a542cd0ba39ab74c2cf29fcedebd2930ad53510a335bbe256d7d0e3e66e7cda3"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_nested_table.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 10,
+   "bytes": 206,
+   "sha256": "af0186bfb5258a994a4cfe75ea8878f9a2870595dbd37e1058913671ce8fe5cb"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_shadowing.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 16,
+   "bytes": 259,
+   "sha256": "0f5578fb3b618624018d3cbc0fd0fa6529e3284f92244c9cacb82c1f19a75ab3"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_upvalue.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 14,
+   "bytes": 249,
+   "sha256": "2d1c14a5d23783cb66c8262c61ca1444e317492a279fb6dc47ee922d00a93faa"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_value.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_value.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 5,
+   "bytes": 102,
+   "sha256": "2d4a20e64496ec98df8f03323d3cd5f0a16b95bb8fd41b0a9f7a33c13853773b"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/export_with_return_error.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 7,
+   "bytes": 188,
+   "sha256": "052072dd4e63250ea024532e3c2224a3a584f6544d2125389f76fceaab1d582d"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/export_keyword/require_export_class.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/export_keyword/require_export_class.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 28,
+   "bytes": 1012,
+   "sha256": "0c630d1e5b0f2796705df8487fb926159b9415ecb58ad870c10d3c2282d8767d"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/luwu/init.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/luwu/init.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 33,
+   "sha256": "1df449326068a480ca0625b521eeca077d07750b12db8fdf5cc0354b8e8a52f6"
+  },
+  {
+   "file": "upstream/luwu-faed473/tests/require/without_config/luwu_dependency.luwu",
+   "source": "luwu-community/luwu@faed473d491b4b2980fe050bd209e1d4c70bcd2e:tests/require/without_config/luwu_dependency.luwu",
+   "license": "MIT (upstream/luwu-faed473/LICENSE.txt)",
+   "lines": 2,
+   "bytes": 39,
+   "sha256": "34fad69ecfcd2ea3bf8349435273083bd2907ef24ecc5b7e18cc6d9f990eb81e"
+  },
+  {
+   "file": "synthetic/00-script.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 19,
+   "bytes": 364,
+   "sha256": "801753414e2a8f24382eb31dd553bf5bfb5482def9c8691f4d90dd1f04ea55b7"
+  },
+  {
+   "file": "synthetic/01-classes.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 104,
+   "bytes": 2397,
+   "sha256": "6b540c0bea7610cae19ed6aeb5f0f1c26ebb026df8c2579373eec06025978089"
+  },
+  {
+   "file": "synthetic/02-traits.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 76,
+   "bytes": 1643,
+   "sha256": "acd8598dbf5fdad0853e6446be11131ba7cdf02e2143d7ffa9ff5f09603d4f21"
+  },
+  {
+   "file": "synthetic/03-declarations.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 52,
+   "bytes": 1405,
+   "sha256": "6cefd92d3bb32b2c2c8d8b90d8dddefac455fd41717940355c5efaf1db3d0b94"
+  },
+  {
+   "file": "synthetic/04-doc-comments.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 77,
+   "bytes": 1678,
+   "sha256": "1a979a58577894a95a5d01c4e0471136a8b200731f4a4caaee33d11b5e274124"
+  },
+  {
+   "file": "synthetic/05-destructuring-imports.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 27,
+   "bytes": 836,
+   "sha256": "2e67760d84a662d2adf540a60e27d3933de34cd122b9e4e2bd97c217cd848152"
+  },
+  {
+   "file": "synthetic/06-luau-basics.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 87,
+   "bytes": 2487,
+   "sha256": "fbf0fac6e0e3d996721446782fc77a0c9f4a0d89167e50589af78a221b62c4b0"
+  },
+  {
+   "file": "synthetic/07-multiline-declarations.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 63,
+   "bytes": 1108,
+   "sha256": "1d790bbd2d641fd6356bf66a08b6d00aac9de3f4393b96f3d570a67299cfe055"
+  },
+  {
+   "file": "synthetic/08-grammar-edges.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 67,
+   "bytes": 1680,
+   "sha256": "e978acd3f8df51a27195943740a5f34346ea4e7913c6f0bc4ff21ad8e5f0322f"
+  },
+  {
+   "file": "synthetic/09-luau-fences.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 106,
+   "bytes": 2476,
+   "sha256": "a89574bc0d0e92da493408f5f47c3d437bceb8b4daf59ca6fdc3fae9b5b28d61"
+  },
+  {
+   "file": "synthetic/10-default-buffer.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 28,
+   "bytes": 747,
+   "sha256": "c1f1314aabc3f49f520b2e36f0cc12f003dcc02d9cf54cf2a5df9499f09ae7c3"
+  },
+  {
+   "file": "synthetic/11-final-attributes-declare.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 185,
+   "bytes": 4916,
+   "sha256": "7d6a2e731b7d8658daa14a0a3584a19098cedaf33af8d7fc085a31b3fa181778"
+  },
+  {
+   "file": "synthetic/12-trait-lists-fences-type-imports.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 64,
+   "bytes": 1448,
+   "sha256": "3f152632bf2548e505582721aef7168667a499b73c98606833370b992dee82fe"
+  },
+  {
+   "file": "synthetic/13-bundles-error-hints-patterns.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 52,
+   "bytes": 1581,
+   "sha256": "4a455c279650bfa8ad85485a9a6a9bcfc85f2da0a16f482dd27a7b4af45a6322"
+  },
+  {
+   "file": "synthetic/14-integers-ok-operators.luwu",
+   "source": "synthetic: written for this corpus from the Luwu grammar's rules; a few lines adapted from luwu rfcs/classes/classes.md, rfcs/destructuring.md, rfcs/declare-statements.md and rfcs/attributes-for-types-variables-fields-classes.md",
+   "license": "MIT (luwu-highlight; adapted rfc lines MIT, luwu-community/luwu)",
+   "lines": 86,
+   "bytes": 2283,
+   "sha256": "0cf0b53eb8b425e523283b31faa1543140e9676eb445c7ee607b406d53f6e7a0"
+  }
+ ]
+}

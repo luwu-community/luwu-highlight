@@ -1,0 +1,105 @@
+-- Luau code in ```luau fences is coloured by the head Luau grammar, which the Luwu grammar includes.
+
+--[[
+Migration notes for the old Luau module.
+
+```luau
+--!strict
+local Players = game:GetService("Players")
+local MAX_PLAYERS = 8
+const RETRY_DELAY: number = 0.5
+const MaxRetries = 3
+export type Profile = { name: string, score: number }
+
+local function onJoin(player: Player, ...: any): ()
+	local profile: Profile = { name = player.Name, score = 0 }
+	print(`joined: {profile.name}`, 'single', [[long]], [==[level 2]==])
+	return nil
+end
+
+function Profile.__index(t, k) end
+function Profile.__tostring(self): string return "Profile" end
+
+for i: number = 1, MAX_PLAYERS do
+	task.wait(RETRY_DELAY)
+end
+for _, p in Players:GetPlayers() do
+	onJoin(p)
+end
+
+local hex, bin = 0x1F, 0b101
+local esc = "\t\65\x41\u{48}\
+continued"
+local ver = _VERSION .. tostring(bit32.band(hex, bin))
+local inf = math.huge
+delay(1, function() end)
+local key = Enum.KeyCode.Q
+
+declare function wait(seconds: number?, ...: any): number
+declare function __call(self, a: number)
+declare world: { [string]: any }
+
+declare extern type Signal extends Base with
+	Name: string
+	function Connect(self, f: (...any) -> ()): Connection
+end
+
+class Legacy extends Base.Thing
+	name: string
+end
+
+export class Shape
+	public SIDES: number
+	public label: string
+	private const ID = 1
+	private secret: string
+end
+
+local typed: number = 3
+local casted = typed :: number
+local CONSTANT = 1
+type function identity(t)
+	return t
+end
+type Alias<T = string> = { [T]: boolean }
+local x = f<<number>>(1)
+@native function fast() end
+local truthy = true and not false or nil
+
+--!optimize 2
+--!native
+--!nonstrict extra args
+-- a line comment
+--- Doc line with a tag. @param player the joining player
+--[[ A block comment with @tags, a ] bracket and a `tick`. ]]
+local function generic<T, U = T>(a: T, ...: U): boolean
+	local same = a == a and self.value ~= nil
+	print(self:Method(), t.__index, ...)
+	return select("#", ...) >= 1
+end
+type function shape(t: type, ...: type)
+	return t
+end
+type Literal = true | false
+type Typed = typeof(Players)
+type ReadMap = { read [string]: number }
+type Fn = (player: Player, count: number) -> ()
+--[[ inline fence marks ``` stay prose ]]
+--[[ Example: ```luwu
+local inside_luau_fence = 1
+```
+
+The same in Luwu:
+
+```luwu
+const players = game:GetService("Players")
+```
+]]
+
+--[[
+```luau
+--- \param legacy a backslash tag
+--[[ Luau's own fence, inside Luau: ```luau
+local nested_luau = true
+```
+]]

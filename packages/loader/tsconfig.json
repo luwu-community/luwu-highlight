@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "noImplicitOverride": true,
+    "useDefineForClassFields": false,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "paths": {
+      "@luwu/lexical-contract": ["../provider/src/contract/index.ts"],
+      "vscode-textmate": ["../textmate/src/core.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "build/**/*.ts", "tools/**/*.ts", "test/*.ts", "types.d.ts"]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@luwu/highlight-engine",
+  "private": true,
+  "type": "module",
+  "description": "Incremental document engine: exact line states, worker protocol, page store and page engine",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "bun test/check.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@luwu/highlight-textmate": "workspace:*"
+  },
+  "devDependencies": {
+    "@luwu/highlight-provider": "workspace:*",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

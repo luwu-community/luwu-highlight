@@ -1,0 +1,18 @@
+#!/usr/bin/env luwu
+--!strict
+--!optimize 2
+--!native
+-- A runnable script: the shebang only counts on the very first line.
+
+const ARGS = { ... }
+const VERBOSE = table.find(ARGS, "--verbose") ~= nil
+
+local function log(fmt: string, ...: any)
+	if VERBOSE then
+		print(string.format(fmt, ...))
+	end
+end
+
+log("started at %d", os.time())
+#!not a shebang here
+return 0

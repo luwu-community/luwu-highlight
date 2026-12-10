@@ -1,0 +1,115 @@
+{
+ "target": "luaurc",
+ "assetG": {
+  "file": "luaurc-asset-g.json",
+  "keyListHash": "24:ef405616dd052588"
+ },
+ "pin": {
+  "sha256": "008daccd34deb708808386f89f0b71b91a93e17cf4f18f58e23dfe0238f92afc",
+  "byteLength": 3890,
+  "identity": [
+   "luwu-asset-g",
+   1,
+   "8c6ed33efbf8a53ad0cb72610e1e19ed8a8a2e39dce56bcff00a1904cea6f46c",
+   "luwu-ascii-lexical-v1"
+  ],
+  "artifact": {
+   "sha256": "008daccd34deb708808386f89f0b71b91a93e17cf4f18f58e23dfe0238f92afc",
+   "payloadSha256": "ad78cf494c14f270e9d491c4675d2c06e2a2301bcce7a427ffe0583bc9c29704",
+   "byteLength": 3890
+  }
+ },
+ "grammars": [
+  {
+   "scopeName": "source.luaurc",
+   "path": "owned/luaurc/Luaurc.tmLanguage.json",
+   "upstream": null,
+   "sha256Lf": "8c6ed33efbf8a53ad0cb72610e1e19ed8a8a2e39dce56bcff00a1904cea6f46c",
+   "gitBlob": "27592cf6064312cd2973cd9dcb97b440b2fd7afc",
+   "bytesLf": 2444
+  },
+  {
+   "scopeName": "source.luwu-playground",
+   "path": "owned/luaurc/LuwuPlayground.tmLanguage.json",
+   "upstream": null,
+   "root": true,
+   "sha256Lf": "567d3e1ba7b05c047a2db4375d819d941871ee373812a4745907269ff6e98b3e",
+   "gitBlob": "768235e724d70203f167217c8995b0a85c34b86c",
+   "bytesLf": 1991
+  }
+ ],
+ "omittedFields": {
+  "grammar": [
+   "information_for_contributors",
+   "fileTypes",
+   "name",
+   "comment"
+  ],
+  "rule": [
+   "comment"
+  ]
+ },
+ "tools": {
+  "oniguruma-to-es": "4.3.6",
+  "vscode-textmate": "9.3.2",
+  "vscode-oniguruma": "2.0.1",
+  "onigWasmSha256": "76ebc1f0d87b2e7449a45ff3cd1a1546a9f05f54bdac44ee03e8a2b8348897be",
+  "onigPrefix": "(?WDS)",
+  "conversionPolicy": {
+   "flags": "WDS",
+   "accuracy": "strict",
+   "global": true,
+   "hasIndices": true,
+   "target": "ES2024",
+   "rules": {
+    "allowOrphanBackrefs": true,
+    "captureGroup": true
+   }
+  }
+ },
+ "plans": {
+  "keys": 24,
+  "native": 24,
+  "bounded": 0,
+  "dynamic": 0,
+  "unreachable": 0,
+  "fallback": 0,
+  "sameAsKey": 12
+ },
+ "bounded": [],
+ "dynamic": [],
+ "fallback": [],
+ "closure": {
+  "rulesCreated": 47,
+  "scannedSources": 24,
+  "perLineSources": 0
+ },
+ "facts": {
+  "alternatives": 24,
+  "byMode": {
+   "native": 24,
+   "guarded": 0,
+   "dynamic": 0
+  },
+  "wholeAccepted": 0,
+  "literals": 9,
+  "digest": "63ed420f260b076b251b5e010351f6561ad699fc9daf2b88f6aac50911109cb2"
+ },
+ "gates": {
+  "subjects": {
+   "seed": 7,
+   "all": 1500,
+   "scannable": 1131
+  },
+  "differential": {
+   "tests": 294336,
+   "matches": 62156,
+   "failures": 0
+  },
+  "analysis": {
+   "tests": 412992,
+   "matches": 24855,
+   "failures": 0
+  }
+ }
+}

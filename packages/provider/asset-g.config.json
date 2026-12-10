@@ -1,0 +1,286 @@
+{
+  "default": "luwu",
+  "pin": "src/assetGPin.ts",
+  "targets": {
+    "luwu": {
+      "grammars": [
+        {
+          "path": "grammar/luwu/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@0819a7b83687a78f23c1a55f4ca9bd5fdf2bf0ef:editors/code/syntaxes/Luwu.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@0819a7b83687a78f23c1a55f4ca9bd5fdf2bf0ef:editors/code/syntaxes/Luau.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luwu-asset-g.json",
+        "manifest": "generated/luwu-asset-g.manifest.json"
+      }
+    },
+    "luau": {
+      "grammars": [
+        {
+          "path": "grammar/luwu/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@0819a7b83687a78f23c1a55f4ca9bd5fdf2bf0ef:editors/code/syntaxes/Luau.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@0819a7b83687a78f23c1a55f4ca9bd5fdf2bf0ef:editors/code/syntaxes/Luwu.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luau-asset-g.json",
+        "manifest": "generated/luau-asset-g.manifest.json"
+      }
+    },
+    "luwu-b1398ae": {
+      "grammars": [
+        {
+          "path": "grammar/luwu-b1398ae/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@b1398ae8161b40e7bf629dbc42cdce49fe337561:editors/code/syntaxes/Luwu.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu-b1398ae/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@b1398ae8161b40e7bf629dbc42cdce49fe337561:editors/code/syntaxes/Luau.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luwu-b1398ae-asset-g.json",
+        "manifest": "generated/luwu-b1398ae-asset-g.manifest.json"
+      }
+    },
+    "luau-b1398ae": {
+      "grammars": [
+        {
+          "path": "grammar/luwu-b1398ae/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@b1398ae8161b40e7bf629dbc42cdce49fe337561:editors/code/syntaxes/Luau.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu-b1398ae/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@b1398ae8161b40e7bf629dbc42cdce49fe337561:editors/code/syntaxes/Luwu.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luau-b1398ae-asset-g.json",
+        "manifest": "generated/luau-b1398ae-asset-g.manifest.json"
+      }
+    },
+    "luwu-0cee75a": {
+      "grammars": [
+        {
+          "path": "grammar/luwu-0cee75a/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@0cee75ae45c4f408f1efed5e428f33bca0fcc2d5:editors/code/syntaxes/Luwu.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu-0cee75a/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@0cee75ae45c4f408f1efed5e428f33bca0fcc2d5:editors/code/syntaxes/Luau.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luwu-0cee75a-asset-g.json",
+        "manifest": "generated/luwu-0cee75a-asset-g.manifest.json"
+      }
+    },
+    "luwu-e9b079e": {
+      "grammars": [
+        {
+          "path": "grammar/luwu-e9b079e/Luwu.tmLanguage.json",
+          "scopeName": "source.luwu",
+          "upstream": "luwu-community/luwu-lsp@e9b079efe3a3148e19c979e2a9b094d934efab78:editors/code/syntaxes/Luwu.tmLanguage.json"
+        },
+        {
+          "path": "grammar/luwu-e9b079e/Luau.tmLanguage.json",
+          "scopeName": "source.luau",
+          "upstream": "luwu-community/luwu-lsp@e9b079efe3a3148e19c979e2a9b094d934efab78:editors/code/syntaxes/Luau.tmLanguage.json"
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luwu-e9b079e-asset-g.json",
+        "manifest": "generated/luwu-e9b079e-asset-g.manifest.json"
+      }
+    },
+    "luaurc": {
+      "grammars": [
+        {
+          "path": "owned/luaurc/Luaurc.tmLanguage.json",
+          "scopeName": "source.luaurc"
+        },
+        {
+          "path": "owned/luaurc/LuwuPlayground.tmLanguage.json",
+          "scopeName": "source.luwu-playground",
+          "root": true
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luaurc-asset-g.json",
+        "manifest": "generated/luaurc-asset-g.manifest.json"
+      }
+    },
+    "luwu-playground": {
+      "grammars": [
+        {
+          "path": "owned/luaurc/LuwuPlayground.tmLanguage.json",
+          "scopeName": "source.luwu-playground"
+        },
+        {
+          "path": "owned/luaurc/Luaurc.tmLanguage.json",
+          "scopeName": "source.luaurc",
+          "root": true
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/luwu-playground-asset-g.json",
+        "manifest": "generated/luwu-playground-asset-g.manifest.json"
+      }
+    },
+    "json": {
+      "grammars": [
+        {
+          "path": "grammar/vscode-json/JSON.tmLanguage.json",
+          "scopeName": "source.json",
+          "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSON.tmLanguage.json"
+        },
+        {
+          "path": "grammar/vscode-json/JSONC.tmLanguage.json",
+          "scopeName": "source.json.comments",
+          "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSONC.tmLanguage.json",
+          "root": true
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/json-asset-g.json",
+        "manifest": "generated/json-asset-g.manifest.json"
+      }
+    },
+    "jsonc": {
+      "grammars": [
+        {
+          "path": "grammar/vscode-json/JSONC.tmLanguage.json",
+          "scopeName": "source.json.comments",
+          "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSONC.tmLanguage.json"
+        },
+        {
+          "path": "grammar/vscode-json/JSON.tmLanguage.json",
+          "scopeName": "source.json",
+          "upstream": "microsoft/vscode@69047191fc427f2f92828279aae1d90d8eeda7ab:extensions/json/syntaxes/JSON.tmLanguage.json",
+          "root": true
+        }
+      ],
+      "identity": {
+        "schema": "luwu-asset-g",
+        "schemaVersion": 1,
+        "lexicalPolicyId": "luwu-ascii-lexical-v1"
+      },
+      "subjects": {
+        "seed": 7,
+        "random": 1500
+      },
+      "omitUnreadFields": true,
+      "out": {
+        "asset": "generated/jsonc-asset-g.json",
+        "manifest": "generated/jsonc-asset-g.manifest.json"
+      }
+    }
+  }
+}

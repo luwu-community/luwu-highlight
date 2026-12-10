@@ -1,0 +1,1014 @@
+diff --git lean/grammar/grammar.ts fork/grammar/grammar.ts
+index 0c92d29..03cd4a3 100644
+--- lean/grammar/grammar.ts
++++ fork/grammar/grammar.ts
+@@ -3,16 +3,17 @@
+  *--------------------------------------------------------*/
+ 
+ import { DebugFlags } from '../debug';
++import { classify, HL_FRAME_SCANNER_CACHE } from '../localDeps';
+ import { EncodedTokenAttributes, FontAttribute, OptionalStandardTokenType, StandardTokenType, toOptionalTokenType } from '../encodedTokenAttributes';
+ import { IEmbeddedLanguagesMap, IGrammar, IToken, ITokenizeLineResult, ITokenizeLineResult2, ITokenTypeMap, StateStack, IFontInfo } from '../main';
+ import { createMatchers, Matcher } from '../matcher';
+ import { disposeOnigString, IOnigLib, OnigScanner, OnigString } from '../onigLib';
+ import { IRawGrammar, IRawRepository, IRawRule } from '../rawGrammar';
+-import { ruleIdFromNumber, IRuleFactoryHelper, IRuleRegistry, Rule, RuleFactory, RuleId, ruleIdToNumber } from '../rule';
++import { ruleIdFromNumber, IRuleFactoryHelper, IRuleRegistry, Rule, RuleFactory, RuleId, ruleIdToNumber, CompiledRule, BeginEndRule } from '../rule';
+ import { FontStyle, ScopeName, ScopePath, ScopeStack, StyleAttributes } from '../theme';
+ import { clone, containsRTL } from '../utils';
+ import { BasicScopeAttributes, BasicScopeAttributesProvider } from './basicScopesAttributeProvider';
+-import { _tokenizeString } from './tokenizeString';
++import { _tokenizeString, HL_STATE_ONLY } from './tokenizeString';
+ 
+ export function createGrammar(
+ 	scopeName: ScopeName,
+@@ -283,12 +284,57 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 		return undefined;
+ 	}
+ 
++	/** Fork: packed C1 role spans (C2) appended to sink.buf from sink.n; returns the end state. */
++	public tokenizeLineRolesInto(lineText: string, prevState: StateStackImpl | null, sink: HlPackSink): StateStackImpl {
++		const r = this._tokenize(lineText, prevState, HL_MODE_ROLES, 0);
++		r.lineTokens.hlPackInto(r.ruleStack, r.lineLength, sink);
++		return r.ruleStack;
++	}
++
++	/** Fork: the same state transitions as tokenizeLine, no tokens. */
++	public tokenizeLineStateOnly(lineText: string, prevState: StateStackImpl | null): StateStackImpl {
++		return this._tokenize(lineText, prevState, HL_MODE_STATE_ONLY, 0).ruleStack;
++	}
++
++	/** Fork: the entering stack _tokenize would use (root for a first line), with positions reset; sets hlIsFirstLine. */
++	public hlEnter(prevState: StateStackImpl | null): StateStackImpl {
++		if (this._rootId === -1) {
++			this._rootId = RuleFactory.getCompiledRuleId(
++				this._grammar.repository.$self,
++				this,
++				this._grammar.repository
++			);
++			// This ensures ids are deterministic, and thus equal in renderer and webworker.
++			this.getInjections();
++		}
++		if (prevState && prevState !== StateStackImpl.NULL) {
++			this.hlIsFirstLine = false;
++			prevState.reset();
++			return prevState;
++		}
++		this.hlIsFirstLine = true;
++		// Fork: one root per theme epoch, so equal states stay one object across documents.
++		const cached = this._hlRoot;
++		if (cached !== null && this._hlRootKey === this.internKey) {
++			cached.reset();
++			return cached;
++		}
++		const root = this._createRoot();
++		this._hlRoot = root;
++		this._hlRootKey = this.internKey;
++		return root;
++	}
++
++	public hlIsFirstLine = false;
++	private _hlRoot: StateStackImpl | null = null;
++	private _hlRootKey: object | null = null;
++
+ 	public tokenizeLine(
+ 		lineText: string,
+ 		prevState: StateStackImpl | null,
+ 		timeLimit: number = 0
+ 	): ITokenizeLineResult {
+-		const r = this._tokenize(lineText, prevState, false, timeLimit);
++		const r = this._tokenize(lineText, prevState, HL_MODE_OBJECTS, timeLimit);
+ 		return {
+ 			tokens: r.lineTokens.getResult(r.ruleStack, r.lineLength),
+ 			ruleStack: r.ruleStack,
+@@ -302,7 +348,7 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 		prevState: StateStackImpl | null,
+ 		timeLimit: number = 0
+ 	): ITokenizeLineResult2 {
+-		const r = this._tokenize(lineText, prevState, true, timeLimit);
++		const r = this._tokenize(lineText, prevState, HL_MODE_BINARY, timeLimit);
+ 		return {
+ 			tokens: r.lineTokens.getBinaryResult(r.ruleStack, r.lineLength),
+ 			ruleStack: r.ruleStack,
+@@ -314,7 +360,7 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 	private _tokenize(
+ 		lineText: string,
+ 		prevState: StateStackImpl | null,
+-		emitBinaryTokens: boolean,
++		mode: number,
+ 		timeLimit: number
+ 	): {
+ 		lineLength: number;
+@@ -323,19 +369,52 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 		ruleStack: StateStackImpl;
+ 		stoppedEarly: boolean;
+ 	} {
+-		if (this._rootId === -1) {
+-			this._rootId = RuleFactory.getCompiledRuleId(
+-				this._grammar.repository.$self,
++		prevState = this.hlEnter(prevState);
++		const isFirstLine = this.hlIsFirstLine;
++
++		lineText = lineText + "\n";
++		const onigLineText = this.createOnigString(lineText);
++		const lineLength = onigLineText.content.length;
++		const lineTokens = new LineTokens(
++			mode === HL_MODE_BINARY,
++			lineText,
++			this._tokenTypeMatchers,
++			this.balancedBracketSelectors,
++			mode
++		);
++		const lineFonts = new LineFonts();
++		HL_STATE_ONLY.on = mode === HL_MODE_STATE_ONLY;
++		let r;
++		try {
++			r = _tokenizeString(
+ 				this,
+-				this._grammar.repository
++				onigLineText,
++				isFirstLine,
++				0,
++				prevState,
++				lineTokens,
++				// Lean e1: with a font-free theme every font result is empty, so skip the pass.
++				mode < HL_MODE_ROLES && this.themeProvider.themeHasFonts() ? lineFonts : null,
++				true,
++				timeLimit
+ 			);
+-			// This ensures ids are deterministic, and thus equal in renderer and webworker.
+-			this.getInjections();
++		} finally {
++			HL_STATE_ONLY.on = false;
+ 		}
+ 
+-		let isFirstLine: boolean;
+-		if (!prevState || prevState === StateStackImpl.NULL) {
+-			isFirstLine = true;
++		disposeOnigString(onigLineText);
++
++		return {
++			lineLength: lineLength,
++			lineTokens: lineTokens,
++			lineFonts: lineFonts,
++			ruleStack: r.stack,
++			stoppedEarly: r.stoppedEarly,
++		};
++	}
++
++	private _createRoot(): StateStackImpl {
++		{
+ 			const rawDefaultMetadata =
+ 				this._basicScopeAttributesProvider.getDefaultAttributes();
+ 			const defaultStyle = this.themeProvider.getDefaults();
+@@ -350,7 +429,7 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 			);
+ 			const fontAttribute = FontAttribute.from(defaultStyle.fontFamily, defaultStyle.fontSize, defaultStyle.lineHeight);
+ 
+-			const rootScopeName = this.getRule(this._rootId).getName(
++			const rootScopeName = this.getRule(this._rootId as unknown as RuleId).getName(
+ 				null,
+ 				null
+ 			);
+@@ -371,9 +450,9 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 				);
+ 			}
+ 
+-			prevState = new StateStackImpl(
++			return new StateStackImpl(
+ 				null,
+-				this._rootId,
++				this._rootId as unknown as RuleId,
+ 				-1,
+ 				-1,
+ 				false,
+@@ -381,43 +460,7 @@ export class Grammar implements IGrammar, IRuleFactoryHelper, IOnigLib {
+ 				scopeList,
+ 				scopeList
+ 			);
+-		} else {
+-			isFirstLine = false;
+-			prevState.reset();
+ 		}
+-
+-		lineText = lineText + "\n";
+-		const onigLineText = this.createOnigString(lineText);
+-		const lineLength = onigLineText.content.length;
+-		const lineTokens = new LineTokens(
+-			emitBinaryTokens,
+-			lineText,
+-			this._tokenTypeMatchers,
+-			this.balancedBracketSelectors
+-		);
+-		const lineFonts = new LineFonts();
+-		const r = _tokenizeString(
+-			this,
+-			onigLineText,
+-			isFirstLine,
+-			0,
+-			prevState,
+-			lineTokens,
+-			// Lean e1: with a font-free theme every font result is empty, so skip the pass.
+-			this.themeProvider.themeHasFonts() ? lineFonts : null,
+-			true,
+-			timeLimit
+-		);
+-
+-		disposeOnigString(onigLineText);
+-
+-		return {
+-			lineLength: lineLength,
+-			lineTokens: lineTokens,
+-			lineFonts: lineFonts,
+-			ruleStack: r.stack,
+-			stoppedEarly: r.stoppedEarly,
+-		};
+ 	}
+ }
+ 
+@@ -614,6 +657,17 @@ export class AttributedScopeStack {
+ 		return this.scopePath.getSegments();
+ 	}
+ 
++	// Fork: C1 role, classified once per interned node.
++	private _hlRole = -1;
++
++	public hlRole(): number {
++		let r = this._hlRole;
++		if (r < 0) {
++			r = this._hlRole = classify(this.scopePath.getSegments());
++		}
++		return r;
++	}
++
+ 	public getExtensionIfDefined(base: AttributedScopeStack | null): AttributedScopeStackFrame[] | undefined {
+ 		const result: AttributedScopeStackFrame[] = [];
+ 		let self: AttributedScopeStack | null = this;
+@@ -637,6 +691,8 @@ interface AttributedScopeStackFrame {
+ /**
+  * Represents a "pushed" state on the stack (as a linked list element).
+  */
++let hlNextStateId = 0;
++
+ export class StateStackImpl implements StateStack {
+ 	_stackElementBrand: void = undefined;
+ 
+@@ -722,6 +778,48 @@ export class StateStackImpl implements StateStack {
+ 		this.depth = this.parent ? this.parent.depth + 1 : 1;
+ 		this._enterPos = enterPos;
+ 		this._anchorPos = anchorPos;
++		this.hlId = ++hlNextStateId;
++	}
++
++	/** Fork: stable small id; hash-consing makes it one id per distinct state. */
++	public readonly hlId: number;
++
++	/** Fork: per-line scratch positions, restored when a record resumes mid-line (S3). */
++	public hlSetPositions(enterPos: number, anchorPos: number): void {
++		this._enterPos = enterPos;
++		this._anchorPos = anchorPos;
++	}
++
++	public get hlRuleId(): number {
++		return ruleIdToNumber(this.ruleId);
++	}
++
++	// Fork: compiled scanner per (\A, \G) variant; compileAG depends only on (rule, endRule, flags).
++	private _hlSc: (CompiledRule | undefined)[] | undefined = undefined;
++	private _hlScGrammar: unknown = undefined;
++
++	public hlScanner(rule: Rule, grammar: IRuleRegistry & IOnigLib, allowA: boolean, allowG: boolean): CompiledRule {
++		if (!HL_FRAME_SCANNER_CACHE) {
++			return rule.compileAG(grammar, this.endRule, allowA, allowG);
++		}
++		const k = (allowA ? 2 : 0) + (allowG ? 1 : 0);
++		let sc = this._hlSc;
++		if (sc !== undefined && this._hlScGrammar === grammar) {
++			const hit = sc[k];
++			if (hit !== undefined) {
++				return hit;
++			}
++		}
++		const made = rule.compileAG(grammar, this.endRule, allowA, allowG);
++		// A back-referenced end shares one pattern list whose scanners setSource disposes when the end changes.
++		if (!(rule instanceof BeginEndRule && rule.endHasBackReferences)) {
++			if (sc === undefined || this._hlScGrammar !== grammar) {
++				sc = this._hlSc = [undefined, undefined, undefined, undefined];
++				this._hlScGrammar = grammar;
++			}
++			sc[k] = made;
++		}
++		return made;
+ 	}
+ 
+ 	public equals(other: StateStackImpl): boolean {
+@@ -804,6 +902,9 @@ export class StateStackImpl implements StateStack {
+ 		return this;
+ 	}
+ 
++	// Fork: children by rule id; equal (parent, rule, EOL flag, endRule, scope lists) is one object.
++	private _hlKids: Map<RuleId, StateStackImpl[]> | undefined = undefined;
++
+ 	public push(
+ 		ruleId: RuleId,
+ 		enterPos: number,
+@@ -812,6 +913,47 @@ export class StateStackImpl implements StateStack {
+ 		endRule: string | null,
+ 		nameScopesList: AttributedScopeStack | null,
+ 		contentNameScopesList: AttributedScopeStack | null,
++	): StateStackImpl {
++		let kids = this._hlKids;
++		if (kids === undefined) {
++			kids = this._hlKids = new Map();
++		}
++		let list = kids.get(ruleId);
++		if (list === undefined) {
++			list = [];
++			kids.set(ruleId, list);
++		}
++		for (let i = 0; i < list.length; i++) {
++			const k = list[i];
++			if (k.endRule === endRule && k.beginRuleCapturedEOL === beginRuleCapturedEOL && k.nameScopesList === nameScopesList && k.contentNameScopesList === contentNameScopesList) {
++				// Positions are per-line scratch (reset each line, set on push), as in 9.3.2.
++				k._enterPos = enterPos;
++				k._anchorPos = anchorPos;
++				return k;
++			}
++		}
++		const made = new StateStackImpl(
++			this,
++			ruleId,
++			enterPos,
++			anchorPos,
++			beginRuleCapturedEOL,
++			endRule,
++			nameScopesList,
++			contentNameScopesList
++		);
++		list.push(made);
++		return made;
++	}
++
++	public pushUninterned(
++		ruleId: RuleId,
++		enterPos: number,
++		anchorPos: number,
++		beginRuleCapturedEOL: boolean,
++		endRule: string | null,
++		nameScopesList: AttributedScopeStack | null,
++		contentNameScopesList: AttributedScopeStack | null,
+ 	): StateStackImpl {
+ 		return new StateStackImpl(
+ 			this,
+@@ -876,6 +1018,9 @@ export class StateStackImpl implements StateStack {
+ 		if (this.endRule === endRule) {
+ 			return this;
+ 		}
++		if (this.parent) {
++			return this.parent.push(this.ruleId, this._enterPos, this._anchorPos, this.beginRuleCapturedEOL, endRule, this.nameScopesList, this.contentNameScopesList);
++		}
+ 		return new StateStackImpl(
+ 			this.parent,
+ 			this.ruleId,
+@@ -990,6 +1135,27 @@ export class BalancedBracketSelectors {
+ 	}
+ }
+ 
++/** Fork token modes of LineTokens and Grammar._tokenize. */
++export const HL_MODE_OBJECTS = 0;
++export const HL_MODE_BINARY = 1;
++export const HL_MODE_ROLES = 2;
++export const HL_MODE_STATE_ONLY = 3;
++export const HL_WIDE_LINE_THRESHOLD = 1 << 24;
++
++/** Fork: shared scratch for role-mode tokens of the line being tokenized (single-threaded, not re-entrant across lines). */
++export const HL_RAW: { buf: Int32Array } = { buf: new Int32Array(2048) };
++
++/** Fork: caller-owned output; buf may be replaced by a larger copy. */
++export interface HlPackSink { buf: Uint32Array; n: number; wide: boolean }
++
++function hlGrow(buf: Uint32Array, need: number): Uint32Array {
++	let n = Math.max(16, buf.length * 2);
++	while (n < need) n *= 2;
++	const g = new Uint32Array(n);
++	g.set(buf);
++	return g;
++}
++
+ export class LineTokens {
+ 	private readonly _emitBinaryTokens: boolean;
+ 	/**
+@@ -1010,12 +1176,18 @@ export class LineTokens {
+ 	private readonly _tokenTypeOverrides: TokenTypeMatcher[];
+ 	private readonly _mergeConsecutiveTokensWithEqualMetadata: boolean;
+ 
++	// Fork: HL_MODE_OBJECTS / BINARY / ROLES / STATE_ONLY. Roles go to the shared HL_RAW as [start, role] pairs.
++	private readonly _hlMode: number;
++	private _hlN = 0;
++
+ 	constructor(
+ 		emitBinaryTokens: boolean,
+ 		lineText: string,
+ 		tokenTypeOverrides: TokenTypeMatcher[],
+ 		private readonly balancedBracketSelectors: BalancedBracketSelectors | null,
++		mode: number = emitBinaryTokens ? HL_MODE_BINARY : HL_MODE_OBJECTS,
+ 	) {
++		this._hlMode = mode;
+ 		this._emitBinaryTokens = emitBinaryTokens;
+ 		this._tokenTypeOverrides = tokenTypeOverrides;
+ 		if (DebugFlags.InDebugMode) {
+@@ -1043,6 +1215,22 @@ export class LineTokens {
+ 			return;
+ 		}
+ 
++		if (this._hlMode >= HL_MODE_ROLES) {
++			if (this._hlMode === HL_MODE_ROLES) {
++				const k = this._hlN << 1;
++				if (k + 2 > HL_RAW.buf.length) {
++					const g = new Int32Array(HL_RAW.buf.length * 2);
++					g.set(HL_RAW.buf);
++					HL_RAW.buf = g;
++				}
++				HL_RAW.buf[k] = this._lastTokenEndIndex;
++				HL_RAW.buf[k + 1] = scopesList === null ? 0 : scopesList.hlRole();
++				this._hlN++;
++			}
++			this._lastTokenEndIndex = endIndex;
++			return;
++		}
++
+ 		if (this._emitBinaryTokens) {
+ 			let metadata = scopesList?.tokenAttributes ?? 0;
+ 			let containsBalancedBrackets = false;
+@@ -1123,6 +1311,92 @@ export class LineTokens {
+ 		this._lastTokenEndIndex = endIndex;
+ 	}
+ 
++	/** Fork: raw role tokens produced so far ([start, role] pairs in HL_RAW) and the pending edge. */
++	public get hlCount(): number { return this._hlN; }
++	public get hlLastEnd(): number { return this._lastTokenEndIndex; }
++
++	/** Fork: seeds a role-mode line with a recorded prefix (count pairs from src) before resuming mid-line. */
++	public hlSeed(src: Int32Array, count: number, lastEnd: number): void {
++		const need = count << 1;
++		if (need > HL_RAW.buf.length) {
++			let n = HL_RAW.buf.length;
++			while (n < need) n *= 2;
++			HL_RAW.buf = new Int32Array(n);
++		}
++		HL_RAW.buf.set(src.subarray(0, need), 0);
++		this._hlN = count;
++		this._lastTokenEndIndex = lastEnd;
++	}
++
++	/** Fork: appends shifted recorded tokens [from, to) of src (the converged suffix of an S3 splice). */
++	public hlAppend(src: Int32Array, from: number, to: number, delta: number, lastEnd: number): void {
++		const need = (this._hlN + to - from) << 1;
++		if (need > HL_RAW.buf.length) {
++			let n = HL_RAW.buf.length;
++			while (n < need) n *= 2;
++			const g = new Int32Array(n);
++			g.set(HL_RAW.buf.subarray(0, this._hlN << 1));
++			HL_RAW.buf = g;
++		}
++		const b = HL_RAW.buf;
++		let o = this._hlN << 1;
++		for (let i = from << 1, e = to << 1; i < e; i += 2) {
++			b[o++] = src[i] + delta;
++			b[o++] = src[i + 1];
++		}
++		this._hlN += to - from;
++		this._lastTokenEndIndex = lastEnd;
++	}
++
++	/**
++	 * Fork: getResult(), then classify and pack, without token objects. Drops the produced newline
++	 * token; an empty result is one token from 0 with the stack's content scopes. A span ends at the next
++	 * start or at the text length; zero-length spans are skipped, equal adjacent roles merge, role 0 is not
++	 * emitted. Lines of WIDE_LINE_THRESHOLD code units or more use [start, length, role] triples.
++	 */
++	public hlPackInto(stack: StateStackImpl, lineLength: number, sink: HlPackSink): void {
++		const raw = HL_RAW.buf;
++		let n = this._hlN;
++		if (n > 0 && raw[(n - 1) << 1] === lineLength - 1) {
++			n--;
++		}
++		const textLength = lineLength - 1;
++		const wide = textLength >= HL_WIDE_LINE_THRESHOLD;
++		sink.wide = wide;
++		let buf = sink.buf;
++		let o = sink.n;
++		if (n === 0) {
++			const scopes = stack.contentNameScopesList;
++			const role = scopes === null ? 0 : scopes.hlRole();
++			if (role !== 0 && textLength > 0) {
++				if (o + 3 > buf.length) buf = sink.buf = hlGrow(buf, o + 3);
++				buf[o++] = 0;
++				if (wide) { buf[o++] = textLength; buf[o++] = role; } else buf[o++] = (textLength << 8) | role;
++			}
++			sink.n = o;
++			return;
++		}
++		let curRole = 0, curStart = 0, curEnd = 0;
++		for (let k = 0; k <= n; k++) {
++			let start = 0, end = 0, role = -1;
++			if (k < n) {
++				start = raw[k << 1];
++				end = k + 1 < n ? raw[(k + 1) << 1] : textLength;
++				if (end > textLength) end = textLength;
++				if (end <= start) continue;
++				role = raw[(k << 1) + 1];
++				if (role === curRole && start === curEnd) { curEnd = end; continue; }
++			}
++			if (curRole !== 0 && curEnd > curStart) {
++				if (o + 3 > buf.length) buf = sink.buf = hlGrow(buf, o + 3);
++				buf[o++] = curStart;
++				if (wide) { buf[o++] = curEnd - curStart; buf[o++] = curRole; } else buf[o++] = ((curEnd - curStart) << 8) | curRole;
++			}
++			curRole = role; curStart = start; curEnd = end;
++		}
++		sink.n = o;
++	}
++
+ 	public getResult(stack: StateStackImpl, lineLength: number): IToken[] {
+ 		if (this._tokens.length > 0 && this._tokens[this._tokens.length - 1].startIndex === lineLength - 1) {
+ 			// pop produced token for newline
+diff --git lean/grammar/tokenizeString.ts fork/grammar/tokenizeString.ts
+index cca511f..7928765 100644
+--- lean/grammar/tokenizeString.ts
++++ fork/grammar/tokenizeString.ts
+@@ -5,10 +5,20 @@
+ import { DebugFlags, UseOnigurumaFindOptions } from '../debug';
+ import type { LineTokens, StateStackImpl, LineFonts } from './grammar';
+ import { disposeOnigString, FindOption, IOnigCaptureIndex, OnigString } from '../onigLib';
+-import { BeginEndRule, BeginWhileRule, CaptureRule, CompiledRule, endRuleId, MatchRule, Rule, RuleId, whileRuleId } from '../rule';
++import { BeginEndRule, BeginWhileRule, CaptureRule, CompiledRule, endRuleId, MatchRule, Rule, RuleId, whileRuleId, HL_LAST } from '../rule';
++import { HL_MATCH_RULE_NO_FRAME } from '../localDeps';
+ import { performanceNow } from '../utils';
+ import type { AttributedScopeStack, Grammar, Injection } from './grammar';
+ 
++/** Fork: set by Grammar._tokenize for the duration of a state-only line. */
++export const HL_STATE_ONLY = { on: false };
++
++/**
++ * Fork: called at the top of every top-level scanNext iteration; returning true stops the line there
++ * (stopped = true). Read and cleared on entry, so nested retokenize calls never see it.
++ */
++export const HL_ITER: { hook: ((linePos: number, stack: StateStackImpl, anchorPosition: number, isFirstLine: boolean) => boolean) | null; stopped: boolean } = { hook: null, stopped: false };
++
+ class TokenizeStringResult {
+ 	constructor(
+ 		public readonly stack: StateStackImpl,
+@@ -37,8 +47,14 @@ class TokenizeStringResult {
+ 	lineTokens: LineTokens,
+ 	lineFonts: LineFonts | null,
+ 	checkWhileConditions: boolean,
+-	timeLimit: number
++	timeLimit: number,
++	initialAnchorPosition: number = -1
+ ): TokenizeStringResult {
++	const hook = HL_ITER.hook;
++	if (hook !== null) {
++		HL_ITER.hook = null;
++		HL_ITER.stopped = false;
++	}
+ 	// Lean e1: font-free themes skip the per-token font pass (lineFonts is null).
+ 	const produce = lineFonts === null
+ 		? (stack: StateStackImpl, endIndex: number): void => {
+@@ -51,7 +67,7 @@ class TokenizeStringResult {
+ 	const lineLength = lineText.content.length;
+ 
+ 	let STOP = false;
+-	let anchorPosition = -1;
++	let anchorPosition = initialAnchorPosition;
+ 
+ 	if (checkWhileConditions) {
+ 		const whileCheckResult = _checkWhileConditions(
+@@ -69,7 +85,8 @@ class TokenizeStringResult {
+ 		anchorPosition = whileCheckResult.anchorPosition;
+ 	}
+ 
+-	const startTime = Date.now();
++	// Fork: Date.now only with a time limit.
++	const startTime = timeLimit !== 0 ? Date.now() : 0;
+ 	while (!STOP) {
+ 		if (timeLimit !== 0) {
+ 			const elapsedTime = Date.now() - startTime;
+@@ -77,6 +94,10 @@ class TokenizeStringResult {
+ 				return new TokenizeStringResult(stack, true);
+ 			}
+ 		}
++		if (hook !== null && hook(linePos, stack, anchorPosition, isFirstLine)) {
++			HL_ITER.stopped = true;
++			return new TokenizeStringResult(stack, false);
++		}
+ 		scanNext(); // potentially modifies linePos && anchorPosition
+ 	}
+ 
+@@ -111,7 +132,7 @@ class TokenizeStringResult {
+ 		}
+ 
+ 		const captureIndices: IOnigCaptureIndex[] = r.captureIndices;
+-		const matchedRuleId = r.ruleId;
++		const matchedRuleId = HL_LAST.ruleId as RuleId | typeof endRuleId;
+ 
+ 		const hasAdvanced =
+ 			captureIndices && captureIndices.length > 0
+@@ -172,13 +193,29 @@ class TokenizeStringResult {
+ 
+ 			produce(stack, captureIndices[0].start);
+ 
++			// Fork: a match rule whose captures never retokenize pushes and pops a frame nobody observes.
++			if (_rule instanceof MatchRule && _rule.hlNoRetokenize && HL_MATCH_RULE_NO_FRAME) {
++				if (!HL_STATE_ONLY.on) {
++					const matchScopes = _rule.hlPushName(stack.contentNameScopesList!, lineText.content, captureIndices, grammar);
++					handleCapturesHl(grammar, lineText, isFirstLine, null, matchScopes, lineTokens, lineFonts, _rule.captures, captureIndices);
++					produceScopes(lineTokens, lineFonts, matchScopes, captureIndices[0].end);
++				}
++				if (!hasAdvanced) {
++					stack = stack.safePop();
++					produce(stack, lineLength);
++					STOP = true;
++					return;
++				}
++				if (captureIndices[0].end > linePos) {
++					linePos = captureIndices[0].end;
++					isFirstLine = false;
++				}
++				return;
++			}
++
+ 			const beforePush = stack;
+ 			// push it on the stack rule
+-			const scopeName = _rule.getName(lineText.content, captureIndices);
+-			const nameScopesList = stack.contentNameScopesList!.pushAttributed(
+-				scopeName,
+-				grammar
+-			);
++			const nameScopesList = _rule.hlPushName(stack.contentNameScopesList!, lineText.content, captureIndices, grammar);
+ 			stack = stack.push(
+ 				matchedRuleId,
+ 				linePos,
+@@ -213,14 +250,7 @@ class TokenizeStringResult {
+ 				produce(stack, captureIndices[0].end);
+ 				anchorPosition = captureIndices[0].end;
+ 
+-				const contentName = pushedRule.getContentName(
+-					lineText.content,
+-					captureIndices
+-				);
+-				const contentNameScopesList = nameScopesList.pushAttributed(
+-					contentName,
+-					grammar
+-				);
++				const contentNameScopesList = pushedRule.hlPushContentName(nameScopesList, lineText.content, captureIndices, grammar);
+ 				stack = stack.withContentNameScopesList(contentNameScopesList);
+ 
+ 				if (pushedRule.endHasBackReferences) {
+@@ -262,14 +292,7 @@ class TokenizeStringResult {
+ 				);
+ 				produce(stack, captureIndices[0].end);
+ 				anchorPosition = captureIndices[0].end;
+-				const contentName = pushedRule.getContentName(
+-					lineText.content,
+-					captureIndices
+-				);
+-				const contentNameScopesList = nameScopesList.pushAttributed(
+-					contentName,
+-					grammar
+-				);
++				const contentNameScopesList = pushedRule.hlPushContentName(nameScopesList, lineText.content, captureIndices, grammar);
+ 				stack = stack.withContentNameScopesList(contentNameScopesList);
+ 
+ 				if (pushedRule.whileHasBackReferences) {
+@@ -431,7 +454,9 @@ function matchRuleOrInjections(grammar: Grammar, lineText: OnigString, isFirstLi
+ 		return matchResult;
+ 	}
+ 
++	const mainRuleId = HL_LAST.ruleId;
+ 	const injectionResult = matchInjections(injections, grammar, lineText, isFirstLine, linePos, stack, anchorPosition);
++	HL_LAST.ruleId = mainRuleId;
+ 	if (!injectionResult) {
+ 		// No injections matched => early return
+ 		return matchResult;
+@@ -439,6 +464,7 @@ function matchRuleOrInjections(grammar: Grammar, lineText: OnigString, isFirstLi
+ 
+ 	if (!matchResult) {
+ 		// Only injections matched => early return
++		HL_LAST.ruleId = injectionResult.ruleId;
+ 		return injectionResult;
+ 	}
+ 
+@@ -448,26 +474,29 @@ function matchRuleOrInjections(grammar: Grammar, lineText: OnigString, isFirstLi
+ 
+ 	if (injectionResultScore < matchResultScore || (injectionResult.priorityMatch && injectionResultScore === matchResultScore)) {
+ 		// injection won!
++		HL_LAST.ruleId = injectionResult.ruleId;
+ 		return injectionResult;
+ 	}
+ 	return matchResult;
+ }
+ 
++// Fork: the matched rule id travels in HL_LAST.ruleId.
+ interface IMatchResult {
+ 	readonly captureIndices: IOnigCaptureIndex[];
+-	readonly ruleId: RuleId | typeof endRuleId;
+ }
+ 
+ function matchRule(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, linePos: number, stack: StateStackImpl, anchorPosition: number): IMatchResult | null {
+ 	const rule = stack.getRule(grammar);
+-	const { ruleScanner, findOptions } = prepareRuleSearch(rule, grammar, stack.endRule, isFirstLine, linePos === anchorPosition);
++	// Fork: no wrapper object per scan; the frame caches its compiled scanner.
++	const ruleScanner = UseOnigurumaFindOptions ? rule.compile(grammar, stack.endRule) : stack.hlScanner(rule, grammar, isFirstLine, linePos === anchorPosition);
++	const findOptions = UseOnigurumaFindOptions ? getFindOptions(isFirstLine, linePos === anchorPosition) : FindOption.None;
+ 
+ 	let perfStart = 0;
+ 	if (DebugFlags.InDebugMode) {
+ 		perfStart = performanceNow();
+ 	}
+ 
+-	const r = ruleScanner.findNextMatchSync(lineText, linePos, findOptions);
++	const r = ruleScanner.findNextMatchRaw(lineText, linePos, findOptions);
+ 
+ 	if (DebugFlags.InDebugMode) {
+ 		const elapsedMillis = performanceNow() - perfStart;
+@@ -477,11 +506,10 @@ function matchRule(grammar: Grammar, lineText: OnigString, isFirstLine: boolean,
+ 		console.log(`  scanning for (linePos: ${linePos}, anchorPosition: ${anchorPosition})`);
+ 		console.log(ruleScanner.toString());
+ 		if (r) {
+-			console.log(`matched rule id: ${r.ruleId} from ${r.captureIndices[0].start} to ${r.captureIndices[0].end}`);
++			console.log(`matched rule id: ${HL_LAST.ruleId} from ${r.captureIndices[0].start} to ${r.captureIndices[0].end}`);
+ 		}
+ 	}
+ 
+-	// Lean e3: CompiledRule already returns { ruleId, captureIndices }.
+ 	return r;
+ }
+ 
+@@ -578,93 +606,78 @@ function getFindOptions(allowA: boolean, allowG: boolean): number {
+ }
+ 
+ function handleCaptures(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, stack: StateStackImpl, lineTokens: LineTokens, lineFonts: LineFonts | null, captures: (CaptureRule | null)[], captureIndices: IOnigCaptureIndex[]): void {
+-	const produceFromScopes = lineFonts === null
+-		? (scopesList: AttributedScopeStack | null, endIndex: number): void => {
+-			lineTokens.produceFromScopes(scopesList, endIndex);
+-		}
+-		: (scopesList: AttributedScopeStack | null, endIndex: number): void => {
+-			lineTokens.produceFromScopes(scopesList, endIndex);
+-			lineFonts!.produceFromScopes(scopesList, endIndex);
+-		};
+-	// Lean e1: font-free themes skip the per-token font pass (lineFonts is null).
+-	const produce = lineFonts === null
+-		? (stack: StateStackImpl, endIndex: number): void => {
+-			lineTokens.produce(stack, endIndex);
+-		}
+-		: (stack: StateStackImpl, endIndex: number): void => {
+-			lineTokens.produce(stack, endIndex);
+-			lineFonts!.produce(stack, endIndex);
+-		};
+-	if (captures.length === 0) {
++	// Fork: captures never change the outer state (a retokenized capture runs on a discarded clone).
++	if (captures.length === 0 || HL_STATE_ONLY.on) {
+ 		return;
+ 	}
++	handleCapturesHl(grammar, lineText, isFirstLine, stack, stack.contentNameScopesList, lineTokens, lineFonts, captures, captureIndices);
++}
+ 
+-	const lineTextContent = lineText.content;
++function produceScopes(lineTokens: LineTokens, lineFonts: LineFonts | null, scopesList: AttributedScopeStack | null, endIndex: number): void {
++	lineTokens.produceFromScopes(scopesList, endIndex);
++	if (lineFonts !== null) {
++		lineFonts.produceFromScopes(scopesList, endIndex);
++	}
++}
+ 
++// Fork: one scope stack shared by every call; a nested retokenize call works above its caller's segment.
++const HL_LS_SCOPES: (AttributedScopeStack | null)[] = [];
++const HL_LS_END: number[] = [];
++let HL_LS_TOP = 0;
++
++/** handleCaptures without closures or per-call arrays. stack may be null only when no capture retokenizes. */
++function handleCapturesHl(grammar: Grammar, lineText: OnigString, isFirstLine: boolean, stack: StateStackImpl | null, baseScopes: AttributedScopeStack | null, lineTokens: LineTokens, lineFonts: LineFonts | null, captures: (CaptureRule | null)[], captureIndices: IOnigCaptureIndex[]): void {
++	if (captures.length === 0) {
++		return;
++	}
++	const lineTextContent = lineText.content;
+ 	const len = Math.min(captures.length, captureIndices.length);
+-	const localStack: LocalStackElement[] = [];
+ 	const maxEnd = captureIndices[0].end;
++	const base = HL_LS_TOP;
++	let top = base;
+ 
+ 	for (let i = 0; i < len; i++) {
+ 		const captureRule = captures[i];
+ 		if (captureRule === null) {
+-			// Not interested
+ 			continue;
+ 		}
+-
+ 		const captureIndex = captureIndices[i];
+-
+ 		if (captureIndex.length === 0) {
+-			// Nothing really captured
+ 			continue;
+ 		}
+-
+ 		if (captureIndex.start > maxEnd) {
+-			// Capture going beyond consumed string
+ 			break;
+ 		}
+-
+-		// pop captures while needed
+-		while (localStack.length > 0 && localStack[localStack.length - 1].endPos <= captureIndex.start) {
+-			// pop!
+-			produceFromScopes(localStack[localStack.length - 1].scopes, localStack[localStack.length - 1].endPos);
+-			localStack.pop();
+-		}
+-
+-		if (localStack.length > 0) {
+-			produceFromScopes(localStack[localStack.length - 1].scopes, captureIndex.start);
+-		} else {
+-			produce(stack, captureIndex.start);
++		while (top > base && HL_LS_END[top - 1] <= captureIndex.start) {
++			produceScopes(lineTokens, lineFonts, HL_LS_SCOPES[top - 1], HL_LS_END[top - 1]);
++			top--;
+ 		}
++		produceScopes(lineTokens, lineFonts, top > base ? HL_LS_SCOPES[top - 1] : baseScopes, captureIndex.start);
+ 
+ 		if (captureRule.retokenizeCapturedWithRuleId) {
+-			// the capture requires additional matching
+-			const scopeName = captureRule.getName(lineTextContent, captureIndices);
+-			const nameScopesList = stack.contentNameScopesList!.pushAttributed(scopeName, grammar);
+-			const contentName = captureRule.getContentName(lineTextContent, captureIndices);
+-			const contentNameScopesList = nameScopesList.pushAttributed(contentName, grammar);
+-
+-			const stackClone = stack.push(captureRule.retokenizeCapturedWithRuleId, captureIndex.start, -1, false, null, nameScopesList, contentNameScopesList);
++			const nameScopesList = captureRule.hlPushName(stack!.contentNameScopesList!, lineTextContent, captureIndices, grammar);
++			const contentNameScopesList = captureRule.hlPushContentName(nameScopesList, lineTextContent, captureIndices, grammar);
++			const stackClone = stack!.push(captureRule.retokenizeCapturedWithRuleId, captureIndex.start, -1, false, null, nameScopesList, contentNameScopesList);
+ 			const onigSubStr = grammar.createOnigString(lineTextContent.substring(0, captureIndex.end));
++			HL_LS_TOP = top;
+ 			_tokenizeString(grammar, onigSubStr, (isFirstLine && captureIndex.start === 0), captureIndex.start, stackClone, lineTokens, lineFonts, false, /* no time limit */0);
++			HL_LS_TOP = base;
+ 			disposeOnigString(onigSubStr);
+ 			continue;
+ 		}
+ 
+-		const captureRuleScopeName = captureRule.getName(lineTextContent, captureIndices);
+-		if (captureRuleScopeName !== null) {
+-			// push
+-			const base = localStack.length > 0 ? localStack[localStack.length - 1].scopes : stack.contentNameScopesList;
+-			const captureRuleScopesList = base!.pushAttributed(captureRuleScopeName, grammar);
+-			localStack.push(new LocalStackElement(captureRuleScopesList, captureIndex.end));
++		if (captureRule.getName(lineTextContent, captureIndices) !== null) {
++			HL_LS_SCOPES[top] = captureRule.hlPushName(top > base ? HL_LS_SCOPES[top - 1]! : baseScopes!, lineTextContent, captureIndices, grammar);
++			HL_LS_END[top] = captureIndex.end;
++			top++;
+ 		}
+ 	}
+ 
+-	while (localStack.length > 0) {
+-		// pop!
+-		produceFromScopes(localStack[localStack.length - 1].scopes, localStack[localStack.length - 1].endPos);
+-		localStack.pop();
++	while (top > base) {
++		produceScopes(lineTokens, lineFonts, HL_LS_SCOPES[top - 1], HL_LS_END[top - 1]);
++		top--;
+ 	}
++	HL_LS_TOP = base;
+ }
+ 
+ export class LocalStackElement {
+diff --git fork/localDeps.ts fork/localDeps.ts
+new file mode 100644
+index 0000000..de71c39
+--- /dev/null
++++ fork/localDeps.ts
+@@ -0,0 +1,3 @@
++// The only vendored import of the package's own src (the upstream-suite copy replaces this file).
++export { HL_SCOPE_PUSH_CACHE, HL_FRAME_SCANNER_CACHE, HL_MATCH_RULE_NO_FRAME } from '../../../src/features';
++export { classify } from '../../../src/roles';
+diff --git lean/rule.ts fork/rule.ts
+index 6f30da6..fbeecc4 100644
+--- lean/rule.ts
++++ fork/rule.ts
+@@ -6,6 +6,12 @@ import { RegexSource, mergeObjects, basename, escapeRegExpCharacters, OrMask } f
+ import { IOnigLib, OnigScanner, IOnigCaptureIndex, FindOption, IOnigMatch, OnigString } from './onigLib';
+ import { ILocation, IRawGrammar, IRawRepository, IRawRule, IRawCaptures } from './rawGrammar';
+ import { IncludeReferenceKind, parseInclude } from './grammar/grammarDependencies';
++import { HL_SCOPE_PUSH_CACHE } from './localDeps';
++
++/** Fork: the structural part of AttributedScopeStack that the push caches need. */
++export interface HlScopeNode<S, G> {
++	pushAttributed(scopePath: string | null, grammar: G): S;
++}
+ 
+ const HAS_BACK_REFERENCES = /\\(\d+)/;
+ const BACK_REFERENCING_END = /\\(\d+)/g;
+@@ -67,6 +73,43 @@ export abstract class Rule {
+ 		return `${(<any>this.constructor).name}#${this.id} @ ${location}`;
+ 	}
+ 
++	// Fork: one-entry push caches, valid only for the same parent node and the grammar's current intern key.
++	private _icNameParent: unknown = undefined;
++	private _icNameKey: unknown = undefined;
++	private _icNameChild: unknown = undefined;
++	private _icContentParent: unknown = undefined;
++	private _icContentKey: unknown = undefined;
++	private _icContentChild: unknown = undefined;
++
++	/** parent.pushAttributed(this.getName(lineText, captureIndices), grammar), cached when the name is constant. */
++	public hlPushName<S extends HlScopeNode<S, G>, G extends { internKey: object }>(parent: S, lineText: string, captureIndices: IOnigCaptureIndex[], grammar: G): S {
++		if (this._nameIsCapturing || !HL_SCOPE_PUSH_CACHE) {
++			return parent.pushAttributed(this.getName(lineText, captureIndices), grammar);
++		}
++		if (parent === this._icNameParent && grammar.internKey === this._icNameKey) {
++			return this._icNameChild as S;
++		}
++		const child = parent.pushAttributed(this._name, grammar);
++		this._icNameParent = parent;
++		this._icNameKey = grammar.internKey;
++		this._icNameChild = child;
++		return child;
++	}
++
++	public hlPushContentName<S extends HlScopeNode<S, G>, G extends { internKey: object }>(parent: S, lineText: string, captureIndices: IOnigCaptureIndex[], grammar: G): S {
++		if (this._contentNameIsCapturing || !HL_SCOPE_PUSH_CACHE) {
++			return parent.pushAttributed(this.getContentName(lineText, captureIndices), grammar);
++		}
++		if (parent === this._icContentParent && grammar.internKey === this._icContentKey) {
++			return this._icContentChild as S;
++		}
++		const child = parent.pushAttributed(this._contentName, grammar);
++		this._icContentParent = parent;
++		this._icContentKey = grammar.internKey;
++		this._icContentChild = child;
++		return child;
++	}
++
+ 	public getName(lineText: string | null, captureIndices: IOnigCaptureIndex[] | null): string | null {
+ 		if (!this._nameIsCapturing || this._name === null || lineText === null || captureIndices === null) {
+ 			return this._name;
+@@ -124,11 +167,15 @@ export class MatchRule extends Rule {
+ 	public readonly captures: (CaptureRule | null)[];
+ 	private _cachedCompiledPatterns: RegExpSourceList | null;
+ 
++	// Fork: no capture retokenizes, so the transient match frame is never observed.
++	public readonly hlNoRetokenize: boolean;
++
+ 	constructor($location: ILocation | undefined, id: RuleId, name: string | undefined, match: string, captures: (CaptureRule | null)[]) {
+ 		super($location, id, name, null);
+ 		this._match = new RegExpSource(match, this.id);
+ 		this.captures = captures;
+ 		this._cachedCompiledPatterns = null;
++		this.hlNoRetokenize = !captures.some(c => c !== null && !!c.retokenizeCapturedWithRuleId);
+ 	}
+ 
+ 	public dispose(): void {
+@@ -855,10 +902,18 @@ export class RegExpSourceList<TRuleId = RuleId | typeof endRuleId> {
+ 	}
+ }
+ 
++/** Fork: rule id of the last raw match, read by the caller right after the call. */
++export const HL_LAST: { ruleId: RuleId | typeof endRuleId | typeof whileRuleId } = { ruleId: endRuleId };
++
++/** Fork: optional observer of every scanner call (intra-line incremental read bounds). */
++export const HL_SCAN: { log: ((rule: CompiledRule<any>, string: string | OnigString, startPosition: number, result: IOnigMatch | null) => void) | null } = { log: null };
++
+ export class CompiledRule<TRuleId = RuleId | typeof endRuleId> {
+ 	private readonly scanner: OnigScanner;
++	/** Fork: lazily built read-bound data owned by src/incremental.ts. */
++	public hlReach: unknown = undefined;
+ 
+-	constructor(onigLib: IOnigLib, private readonly regExps: string[], private readonly rules: TRuleId[]) {
++	constructor(onigLib: IOnigLib, public readonly regExps: string[], private readonly rules: TRuleId[]) {
+ 		this.scanner = onigLib.createOnigScanner(regExps);
+ 	}
+ 
+@@ -876,12 +931,25 @@ export class CompiledRule<TRuleId = RuleId | typeof endRuleId> {
+ 		return r.join("\n");
+ 	}
+ 
++	/** Fork: the engine's own result; the matched rule id goes to HL_LAST. */
++	findNextMatchRaw(string: string | OnigString, startPosition: number, options: OrMask<FindOption>): IOnigMatch | null {
++		const result = this.scanner.findNextMatchSync(string, startPosition, options);
++		const log = HL_SCAN.log;
++		if (log !== null) {
++			log(this, string, startPosition, result);
++		}
++		if (result) {
++			HL_LAST.ruleId = this.rules[result.index] as any;
++		}
++		return result;
++	}
++
+ 	findNextMatchSync(
+ 		string: string | OnigString,
+ 		startPosition: number,
+ 		options: OrMask<FindOption>
+ 	): IFindNextMatchResult<TRuleId> | null {
+-		const result = this.scanner.findNextMatchSync(string, startPosition, options);
++		const result = this.findNextMatchRaw(string, startPosition, options);
+ 		if (!result) {
+ 			return null;
+ 		}

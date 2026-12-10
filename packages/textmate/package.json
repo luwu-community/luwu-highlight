@@ -1,0 +1,22 @@
+{
+  "name": "@luwu/highlight-textmate",
+  "private": true,
+  "type": "module",
+  "description": "Fork of vscode-textmate 9.3.2 with packed role output, hash-consed states, incremental and sliced tokenizing",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "bash tools/run-check.sh",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@luwu/highlight-provider": "workspace:*"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

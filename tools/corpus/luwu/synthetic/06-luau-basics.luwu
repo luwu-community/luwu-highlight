@@ -1,0 +1,86 @@
+--!strict
+-- Ordinary Luau inside a Luwu file: literals, strings, operators, loops, generics, casts and the standard library.
+
+local hex, bin, big = 0xFF, 0b1010_0101, 1_000_000
+local real, tiny, half, exp = 3.25, 1e-9, .5, 2E+10
+local odd = 0x_1p4 + 0B_11 + 7i
+local s1 = "tab\tquote\"backslash\\brace\{"
+local s2 = 'decimal \65\066 hex \x41 unicode \u{1F600} z\z
+	continues'
+local s3 = "line one \
+line two"
+local long = [==[
+a long string with ]] and ]=] inside
+]==]
+local short = [[one line]]
+local name = "world"
+local greeting = `hello {name}, {#name} letters, {`nested {1 + 1}`} and \{literal}`
+
+local total = 0
+for i = 1, 10, 2 do
+	total += i
+end
+for i: number = 10, 1, -1 do
+	total -= i // 2
+end
+for k: string, v: number in pairs({ a = 1 }) do
+	total *= v % 3
+end
+for _, word in ipairs({ "a", "b" }) do
+	if word == "b" then continue end
+	total /= 2
+end
+
+local text = "a"
+text ..= "b" .. "c"
+total ^= 2
+total %= 7
+total //= 1
+local ok = total >= 1 and total <= 100 or not (total ~= 0) and total < 5 or total > 9
+local len = #text
+local vararg = function(...) return select("#", ...) end
+
+local function map<T, U>(list: { T }, f: (T) -> U): { U }
+	local out = table.create(#list)
+	for i, v in list do
+		out[i] = f(v)
+	end
+	return out
+end
+local doubled = map<<number, number>>({ 1, 2 }, function(n) return n * 2 end)
+local strs = map(doubled, tostring) :: { string }
+local n = (strs[1] :: any) :: number
+local res = (x :: Model<string>?) and 1
+local mixed = value :: string | number, 2
+
+local flags = bit32.band(0xF0, 0x3C) + bit32.lshift(1, 4)
+local inf = math.huge + math.pi - integer.maxsigned
+local co = coroutine.wrap(function() coroutine.yield(1) end)
+task.wait(0.1)
+warn("deprecated", tick(), elapsedTime())
+local part = workspace:FindFirstChild("Part")
+local key = Enum.KeyCode.E
+local svc = game:GetService("Players")
+local mt = setmetatable({}, { __index = function(t, k) return rawget(t, k) end })
+local idx = getmetatable(mt).__index
+local buf = buffer.create(16)
+local v3 = vector.create(1, 2, 3) + vector.one
+print(_G, _VERSION, utf8.charpattern, string.split("a,b", ","))
+
+@native
+local function hot(x: number): number
+	return x * x
+end
+
+@checked function checked(x: number) return x end
+
+local maybe = if total > 3 then "big" elseif total > 1 then "mid" else "small"
+repeat
+	total -= 1
+until total <= 0
+while false do break end
+do
+	local inner = nil
+end
+local self_ref = { f = function(self) return self.f end }
+local t = { 1, 2; 3, ["k"] = true, [1 + 1] = false }

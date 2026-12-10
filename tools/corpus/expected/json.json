@@ -1,0 +1,41 @@
+{
+ "target": "json",
+ "oracle": "release vscode-textmate 9.3.2 + vscode-oniguruma 2.0.1 (onig.wasm sha256 76ebc1f0d87b2e7449a45ff3cd1a1546a9f05f54bdac44ee03e8a2b8348897be), every scanner source prefixed (?WDS); each file tokenized from INITIAL with initial scope source.json",
+ "grammars": [
+  {
+   "scopeName": "source.json",
+   "sha256Lf": "d7238f1cc9033993b9816b0945cab4bb8ea108de0399663c551f28f913e94c70"
+  },
+  {
+   "scopeName": "source.json.comments",
+   "sha256Lf": "9f927bb3aa53e66efc3cace9d2fa1185822b2adfa3f4a9299e7c078f136e1ee2"
+  }
+ ],
+ "hash": "FNV-1a over `${startIndex}:${scopes.join(' ')};` per token and \\n per line",
+ "sets": {
+  "upstream": {
+   "files": 346,
+   "hash": "99caba6e",
+   "tokens": 3163,
+   "lines": 409
+  },
+  "synthetic": {
+   "files": 621,
+   "hash": "5d1934f0",
+   "tokens": 170372,
+   "lines": 4881
+  },
+  "conformance": {
+   "files": 967,
+   "hash": "30cad05b",
+   "tokens": 173535,
+   "lines": 5290
+  },
+  "full": {
+   "files": 966,
+   "hash": "256cadd6",
+   "tokens": 48495,
+   "lines": 5289
+  }
+ }
+}

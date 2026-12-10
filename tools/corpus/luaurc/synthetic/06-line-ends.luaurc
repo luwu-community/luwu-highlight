@@ -1,0 +1,7 @@
+{
+	"crlf": true, // a comment ended by CR LF
+	"lone cr": false, // a comment ended by a lone CR	"after the cr": "text",
+	"string": "ends at CR	"next": true,
+	"continued": "backslash CR LF \
+line two"
+}

@@ -1,0 +1,41 @@
+{
+ "target": "luwu-0cee75a",
+ "oracle": "release vscode-textmate 9.3.2 + vscode-oniguruma 2.0.1 (onig.wasm sha256 76ebc1f0d87b2e7449a45ff3cd1a1546a9f05f54bdac44ee03e8a2b8348897be), every scanner source prefixed (?WDS); each file tokenized from INITIAL with initial scope source.luwu",
+ "grammars": [
+  {
+   "scopeName": "source.luwu",
+   "sha256Lf": "0f923db834bddf1ca790dd27ece92b7997b44d9f4389ad8d41436e09c5906b63"
+  },
+  {
+   "scopeName": "source.luau",
+   "sha256Lf": "9510278e449932c56409e0f057b7545e12750b627eab89579757542f36c40fc8"
+  }
+ ],
+ "hash": "FNV-1a over `${startIndex}:${scopes.join(' ')};` per token and \\n per line",
+ "sets": {
+  "upstream": {
+   "files": 200,
+   "hash": "43bee4a1",
+   "tokens": 452781,
+   "lines": 54180
+  },
+  "synthetic": {
+   "files": 15,
+   "hash": "f08a3b61",
+   "tokens": 8542,
+   "lines": 1093
+  },
+  "conformance": {
+   "files": 215,
+   "hash": "ed93787d",
+   "tokens": 461323,
+   "lines": 55273
+  },
+  "full": {
+   "files": 588,
+   "hash": "33868fca",
+   "tokens": 1377544,
+   "lines": 147046
+  }
+ }
+}

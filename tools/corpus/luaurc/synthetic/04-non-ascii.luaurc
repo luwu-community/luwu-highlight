@@ -1,0 +1,12 @@
+// Text beyond ASCII: é, 日本語, 😀
+{
+	"café": "été 😀",
+	"日本語": "テキスト",
+	"combining": "é é",
+	"no-break space": true,
+	"em space": false,
+	'emoji 👍🏽': '👨‍👩‍👧',
+	"right to left": "שלום",
+	"x": trueé,
+	"y": étrue
+}

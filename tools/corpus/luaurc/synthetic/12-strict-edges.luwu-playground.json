@@ -1,0 +1,12 @@
+// a comment is not JSON
+{
+  "format-version": 1,
+  "numbers": [0, -0, -1.5e+3, 2E-3, 1e9, 01, 1., .5, +1, 0x10, Infinity, NaN],
+  "null": null,
+  "escapes": "\" \\ \/ \b \f \n \r \t é 😀",
+  "not JSON escapes": "\x41 \u{41} \z \' \a",
+  'single': 'quotes',
+  "unclosed": "no closing quote
+  "words": [truex, nulll, True, nan],
+  "trailing": [1, 2,],
+}

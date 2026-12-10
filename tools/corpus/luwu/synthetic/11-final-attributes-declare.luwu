@@ -1,0 +1,184 @@
+-- Final trait members, bracketed attribute lists and the declare forms.
+
+-- Final fields: only a modifier when a field name follows.
+trait Tagged
+    final tag = "tagged"
+    final id: number = 0
+    final MAX_COUNT = 8
+    final shape: { x: number, y: number }? = nil -- a comment after the type
+    final wide: number
+        | string = 0
+    final @deprecated legacy = "old"
+    final @[deprecated { use = "tag" }] label: string = "l"
+    final first; final second: boolean = true
+    public final name: string = "n"
+    private final count = 0
+    public final const VERSION: number = 1
+    private final const secret = "s"
+    public  final   const  SPACED = 2
+    public final function on_event(self) end
+    private final function hidden(self) end
+    final function plain(self) end
+    export public final function exported(self) end
+    expect function speak(self)
+    expect public function equipped?(self)
+    expect const kind: string
+end
+
+-- `final` stays an ordinary name everywhere else.
+local final = 1
+final = final + 1
+local flags = { final = true, [final] = 2 }
+if final then final += 1 end
+print(final and 1 or 2, final or 3, not final, flags.final)
+for final in pairs(flags) do end
+final.x, final[1] = 1, 2
+final(1)
+final:method()
+finalize, final_ = final1, _final
+repeat until final
+while final do break end
+if x then final else y end
+local function takes(final, other) return final end
+
+-- Attributes as a bracketed list: names, then literal arguments.
+@[native]
+function fast() end
+
+@[deprecated { use = "dog" }]
+local puppy = "whimper"
+
+@[deprecated { reason = "cat is a more modern API" }, native]
+local function get_cat_sound()
+    return "meow"
+end
+
+@[deprecated "use dog", checked(1, true, nil), limit 0x10, flag false] -- a comment after the list
+const kitten = 'mew'
+
+@[
+    deprecated { use = "cat", since = 2 }, -- a comment inside the list
+    --[[ a block comment ]] native,
+    inline
+]
+function multi() end
+
+@[] function empty() end
+@[a,b,c]function tight()end
+@native @[checked] @deprecated function mixed() end
+
+local module = table.freeze({
+    @[deprecated { use = "cat" }] get_cat_sound = get_cat_sound,
+    @deprecated cat = "meow",
+})
+
+type PetSounds = {
+    @[deprecated { use = "dog" }] puppy: string,
+    @deprecated read name: string,
+    @[deprecated] [string]: number,
+}
+
+@[deprecated { use = "Dog" }]
+class Puppy(@[unused] public sound: string, @deprecated private const volume: number = 1)
+    @[deprecated { use = "dog" }]
+    public puppy: string
+    public @[deprecated] dog: string = "woof"
+    private @native const cat = "meow"
+    public final @[deprecated] bird = "tweet"
+    @[native] public function speak(self, @[unused] loud: boolean) end
+end
+
+@[deprecated]
+trait Named(@[unused] prefix: string)
+    @[deprecated] expect name: string
+end
+
+function with_parameters(@[unused] a: number, @native b, @[deprecated { use = "d" }] c: string?): number
+    return a
+end
+
+type function mirror(@[unused] t)
+    return t
+end
+
+-- declare: at the start of a line, indented or not, with or without a type.
+declare script: {
+    path: Path,
+    is_entry_path: (any) -> boolean
+}
+declare bundled_config -- exists; typed by the environment
+declare function log(message, ...)
+declare function require<Stringleton>(target: Stringleton): MagicRequire<Stringleton>
+declare untyped
+declare ended;
+declare typed: number
+declare  spaced   :   string
+declare function_like: number
+declare classy; declare externs
+declare functions
+do
+    declare function getfile(path = string): Path?
+    declare inner: number
+    declare bare
+    	declare tabbed -- after a space and a tab
+    declare extern
+    declare class
+    declare function
+end
+local declare = 1
+declare = 2
+x = declare
+print(declare, declare.field)
+  not_at_start = 1; declare late: number
+declare equals = 3
+declare called()
+
+export declare extern type Websocket
+    function listen(self, cb: CallbackFunction)
+    function send(self, message: Message)
+end
+
+export extern type Opaque with
+    value: number
+end
+
+declare extern type Plain<T> extends Base with
+    item: T
+end
+
+export declare class type List<T> private (
+    private inner: { T }
+)
+    public function with_capacity<T>(cap: number): List<T>
+    public function foo(self): Bar<T>
+end
+
+declare class type Cat(name: string, age = number)
+    some_field = SomeType
+    other_field: OtherType
+end
+
+declare class Dog end
+export class Visible end
+class type end
+declare class type
+export declare class Mixed end
+
+export declare trait type Container<T>
+    expect public function __len(self): number
+    expect public function front?(self): T?
+end
+
+export declare trait type Handler
+    private cb: SomeFn?
+    public final function on_callback(cb: SomeFn)
+end
+
+declare trait type Capability
+declare trait Local end
+export trait Marker end
+
+-- An attribute list left open runs on to the next closing bracket.
+local unclosed = { @[deprecated
+}
+local after = 1

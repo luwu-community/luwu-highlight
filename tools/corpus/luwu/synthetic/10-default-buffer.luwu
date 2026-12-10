@@ -1,0 +1,27 @@
+-- Welcome to the Luwu Playground!
+-- Luwu is Luau with classes, traits and destructuring. Edit away.
+
+const .{floor, clamp} = math
+
+--- Anything that can say hello. Implementers decide **how**.
+trait Greeter
+    expect function greet(self, name: string): string
+end
+
+--- # Robot
+--- Counts its greetings; `serial` stays private.
+class Robot(public model: string, private const serial = 42) implements Greeter
+    private greetings: number = 0
+
+    public function greet(self, name: string): string
+        self.greetings += 1
+        return `Beep boop, {name}! I'm {self.model}.`
+    end
+end
+
+const robot = Robot("R2")
+print(robot:greet("World"))
+
+if class.isinstance(robot, Robot) then
+    print("Battery:", clamp(floor(87.5), 0, 100), "%")
+end
